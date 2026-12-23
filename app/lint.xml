@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<lint>
+    <!-- recaptcha_site_key is loaded dynamically in AppCheckConfig.kt for release builds -->
+    <issue id="UnusedResources">
+        <ignore path="src/main/res/values/firebase_applet_config.xml" />
+    </issue>
+</lint>

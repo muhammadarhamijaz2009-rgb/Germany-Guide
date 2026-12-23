@@ -1,0 +1,290 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global safety net: deny all reads and writes by default
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isAdmin() {
+      return isSignedIn() &&
+             request.auth.token.email_verified == true &&
+             request.auth.token.email == 'muhammadarhamijaz2009@gmail.com';
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidTimestamp(ts) {
+      return ts is timestamp && ts <= request.time;
+    }
+
+    function isValidVisaId(visaId) {
+      return visaId in [
+        'student',
+        'duales_studium',
+        'ausbildung',
+        'language_course',
+        'opportunity_card',
+        'eu_blue_card',
+        'family_reunion'
+      ];
+    }
+
+    function isValidUserProfile(data) {
+      return data.userId is string &&
+             data.userId == request.auth.uid &&
+             data.displayName is string &&
+             data.displayName.size() >= 1 &&
+             data.displayName.size() <= 100 &&
+             (!('email' in data) || (data.email is string && data.email.size() <= 160)) &&
+             (!('phoneNumber' in data) || (data.phoneNumber is string && data.phoneNumber.size() <= 30)) &&
+             data.preferredLanguage in ['en', 'ur'] &&
+             isValidVisaId(data.selectedVisaId) &&
+             (!('targetDate' in data) || (data.targetDate is string && data.targetDate.size() <= 40)) &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidChecklistProgress(data) {
+      return isValidVisaId(data.visaId) &&
+             data.itemKey is string &&
+             data.itemKey.size() >= 1 &&
+             data.itemKey.size() <= 80 &&
+             data.itemKey.matches('^[a-zA-Z0-9_\\-]+$') &&
+             data.completed is bool &&
+             (!('note' in data) || (data.note is string && data.note.size() <= 500)) &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidStageProgress(data) {
+      return isValidVisaId(data.visaId) &&
+             data.stageKey is string &&
+             data.stageKey.size() >= 1 &&
+             data.stageKey.size() <= 80 &&
+             data.stageKey.matches('^[a-zA-Z0-9_\\-]+$') &&
+             data.status in ['NOT_STARTED', 'IN_PROGRESS', 'COMPLETED'] &&
+             (!('note' in data) || (data.note is string && data.note.size() <= 500)) &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidVisaTask(data) {
+      return data.userId is string &&
+             data.userId == request.auth.uid &&
+             isValidVisaId(data.visaId) &&
+             data.title is string &&
+             data.title.size() >= 1 &&
+             data.title.size() <= 120 &&
+             data.category in ['DOCUMENT', 'APPOINTMENT', 'FINANCE', 'LANGUAGE', 'GENERAL'] &&
+             (!('dueDate' in data) || (data.dueDate is string && data.dueDate.size() <= 40)) &&
+             (!('note' in data) || (data.note is string && data.note.size() <= 500)) &&
+             data.completed is bool &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidAdvisorConfig(data) {
+      return data.advisorName is string &&
+             data.advisorName.size() >= 1 &&
+             data.advisorName.size() <= 100 &&
+             data.email is string &&
+             data.email.size() >= 3 &&
+             data.email.size() <= 160 &&
+             (!('phoneNumber' in data) || (data.phoneNumber is string && data.phoneNumber.size() <= 30)) &&
+             (!('whatsappNumber' in data) || (data.whatsappNumber is string && data.whatsappNumber.size() <= 30)) &&
+             (!('note' in data) || (data.note is string && data.note.size() <= 300)) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidInquiry(data) {
+      return data.userId is string &&
+             data.userName is string &&
+             data.userName.size() >= 1 &&
+             data.userName.size() <= 100 &&
+             data.userEmail is string &&
+             data.userEmail.size() <= 160 &&
+             (!('userPhone' in data) || (data.userPhone is string && data.userPhone.size() <= 30)) &&
+             isValidVisaId(data.visaId) &&
+             data.subject is string &&
+             data.subject.size() >= 1 &&
+             data.subject.size() <= 120 &&
+             data.message is string &&
+             data.message.size() >= 1 &&
+             data.message.size() <= 1500 &&
+             data.status in ['OPEN', 'REPLIED', 'CLOSED'] &&
+             (!('adminReply' in data) || (data.adminReply is string && data.adminReply.size() <= 1500)) &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidContactEvent(data) {
+      return data.userId is string &&
+             data.userId == request.auth.uid &&
+             data.userName is string &&
+             data.userName.size() >= 1 &&
+             data.userName.size() <= 100 &&
+             data.userEmail is string &&
+             data.userEmail.size() <= 160 &&
+             (!('userPhone' in data) || (data.userPhone is string && data.userPhone.size() <= 30)) &&
+             isValidVisaId(data.visaId) &&
+             data.channel in ['WHATSAPP', 'CALL', 'EMAIL'] &&
+             (!('note' in data) || (data.note is string && data.note.size() <= 200)) &&
+             isValidTimestamp(data.createdAt);
+    }
+
+    match /users/{userId} {
+      allow get: if (isOwner(userId) || isAdmin()) && isValidId(userId);
+      allow list: if isAdmin() || isOwner(userId);
+
+      allow create: if isOwner(userId) &&
+                       isValidId(userId) &&
+                       incoming().keys().hasAll(['userId', 'displayName', 'preferredLanguage', 'selectedVisaId', 'createdAt', 'updatedAt']) &&
+                       incoming().keys().hasOnly(['userId', 'displayName', 'email', 'phoneNumber', 'preferredLanguage', 'selectedVisaId', 'targetDate', 'createdAt', 'updatedAt']) &&
+                       isValidUserProfile(incoming());
+
+      allow update: if isOwner(userId) &&
+                       isValidId(userId) &&
+                       isValidUserProfile(incoming()) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'email', 'phoneNumber', 'preferredLanguage', 'selectedVisaId', 'targetDate', 'updatedAt']);
+
+      allow delete: if isOwner(userId) && isValidId(userId);
+
+      match /checklist_progress/{itemId} {
+        allow get: if (isOwner(userId) || isAdmin()) && isValidId(itemId);
+        allow list: if isOwner(userId) || isAdmin();
+
+        allow create: if isOwner(userId) &&
+                         isValidId(itemId) &&
+                         incoming().keys().hasAll(['visaId', 'itemKey', 'completed', 'createdAt', 'updatedAt']) &&
+                         incoming().keys().hasOnly(['visaId', 'itemKey', 'completed', 'note', 'createdAt', 'updatedAt']) &&
+                         isValidChecklistProgress(incoming());
+
+        allow update: if isOwner(userId) &&
+                         isValidId(itemId) &&
+                         isValidChecklistProgress(incoming()) &&
+                         incoming().visaId == existing().visaId &&
+                         incoming().itemKey == existing().itemKey &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(['completed', 'note', 'updatedAt']);
+
+        allow delete: if isOwner(userId) && isValidId(itemId);
+      }
+
+      match /stage_progress/{stageId} {
+        allow get: if (isOwner(userId) || isAdmin()) && isValidId(stageId);
+        allow list: if isOwner(userId) || isAdmin();
+
+        allow create: if isOwner(userId) &&
+                         isValidId(stageId) &&
+                         incoming().keys().hasAll(['visaId', 'stageKey', 'status', 'createdAt', 'updatedAt']) &&
+                         incoming().keys().hasOnly(['visaId', 'stageKey', 'status', 'note', 'createdAt', 'updatedAt']) &&
+                         isValidStageProgress(incoming());
+
+        allow update: if isOwner(userId) &&
+                         isValidId(stageId) &&
+                         isValidStageProgress(incoming()) &&
+                         incoming().visaId == existing().visaId &&
+                         incoming().stageKey == existing().stageKey &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(['status', 'note', 'updatedAt']);
+
+        allow delete: if isOwner(userId) && isValidId(stageId);
+      }
+
+      match /tasks/{taskId} {
+        allow get: if (isOwner(userId) || isAdmin()) && isValidId(taskId);
+        allow list: if isOwner(userId) || isAdmin();
+
+        allow create: if isOwner(userId) &&
+                         isValidId(taskId) &&
+                         incoming().keys().hasAll(['userId', 'visaId', 'title', 'category', 'completed', 'createdAt', 'updatedAt']) &&
+                         incoming().keys().hasOnly(['userId', 'visaId', 'title', 'category', 'dueDate', 'note', 'completed', 'createdAt', 'updatedAt']) &&
+                         isValidVisaTask(incoming());
+
+        allow update: if isOwner(userId) &&
+                         isValidId(taskId) &&
+                         isValidVisaTask(incoming()) &&
+                         incoming().userId == existing().userId &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(['visaId', 'title', 'category', 'dueDate', 'note', 'completed', 'updatedAt']);
+
+        allow delete: if isOwner(userId) && isValidId(taskId);
+      }
+    }
+
+    match /app_config/{docId} {
+      allow get: if isSignedIn() && docId == 'contact';
+      allow list: if false;
+      allow create: if isAdmin() &&
+                       docId == 'contact' &&
+                       incoming().keys().hasAll(['advisorName', 'email', 'updatedAt']) &&
+                       incoming().keys().hasOnly(['advisorName', 'email', 'phoneNumber', 'whatsappNumber', 'note', 'updatedAt']) &&
+                       isValidAdvisorConfig(incoming());
+      allow update: if isAdmin() &&
+                       docId == 'contact' &&
+                       isValidAdvisorConfig(incoming()) &&
+                       incoming().diff(existing()).affectedKeys().hasOnly(['advisorName', 'email', 'phoneNumber', 'whatsappNumber', 'note', 'updatedAt']);
+      allow delete: if false;
+    }
+
+    match /inquiries/{inquiryId} {
+      allow get: if isSignedIn() &&
+                    isValidId(inquiryId) &&
+                    (isAdmin() || existing().userId == request.auth.uid);
+      allow list: if isAdmin() || (isSignedIn() && existing().userId == request.auth.uid);
+
+      allow create: if isSignedIn() &&
+                       isValidId(inquiryId) &&
+                       incoming().userId == request.auth.uid &&
+                       incoming().status == 'OPEN' &&
+                       !('adminReply' in incoming()) &&
+                       incoming().keys().hasAll(['userId', 'userName', 'userEmail', 'visaId', 'subject', 'message', 'status', 'createdAt', 'updatedAt']) &&
+                       incoming().keys().hasOnly(['userId', 'userName', 'userEmail', 'userPhone', 'visaId', 'subject', 'message', 'status', 'createdAt', 'updatedAt']) &&
+                       isValidInquiry(incoming());
+
+      allow update: if isAdmin() &&
+                       isValidId(inquiryId) &&
+                       isValidInquiry(incoming()) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().diff(existing()).affectedKeys().hasOnly(['status', 'adminReply', 'updatedAt']);
+
+      allow delete: if isAdmin() && isValidId(inquiryId);
+    }
+
+    match /contact_events/{eventId} {
+      allow get: if isAdmin() && isValidId(eventId);
+      allow list: if isAdmin();
+
+      allow create: if isSignedIn() &&
+                       isValidId(eventId) &&
+                       incoming().keys().hasAll(['userId', 'userName', 'userEmail', 'visaId', 'channel', 'createdAt']) &&
+                       incoming().keys().hasOnly(['userId', 'userName', 'userEmail', 'userPhone', 'visaId', 'channel', 'note', 'createdAt']) &&
+                       isValidContactEvent(incoming());
+
+      allow update: if false;
+      allow delete: if isAdmin() && isValidId(eventId);
+    }
+  }
+}

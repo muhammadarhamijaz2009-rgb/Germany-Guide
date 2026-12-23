@@ -1,0 +1,169 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User profile and Germany visa pathway preferences.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the owner." },
+        "displayName": { "type": "string", "description": "User display name (1-100 chars)." },
+        "email": { "type": "string", "description": "Optional user Gmail address (<=160 chars)." },
+        "phoneNumber": { "type": "string", "description": "Optional user phone/WhatsApp number (<=30 chars)." },
+        "preferredLanguage": { "type": "string", "enum": ["en", "ur"], "description": "Preferred UI language code." },
+        "selectedVisaId": {
+          "type": "string",
+          "enum": ["student", "duales_studium", "ausbildung", "language_course", "opportunity_card", "eu_blue_card", "family_reunion"],
+          "description": "Active Germany visa pathway."
+        },
+        "targetDate": { "type": "string", "description": "Optional target intake or departure label (<=40 chars)." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Set via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Set via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "displayName", "preferredLanguage", "selectedVisaId", "createdAt", "updatedAt"]
+    },
+    "ChecklistProgress": {
+      "title": "ChecklistProgress",
+      "description": "Completion state and personal note for a visa checklist document.",
+      "type": "object",
+      "properties": {
+        "visaId": {
+          "type": "string",
+          "enum": ["student", "duales_studium", "ausbildung", "language_course", "opportunity_card", "eu_blue_card", "family_reunion"],
+          "description": "Visa pathway identifier."
+        },
+        "itemKey": { "type": "string", "description": "Stable checklist item key (1-80 chars)." },
+        "completed": { "type": "boolean", "description": "Whether the document is ready/verified." },
+        "note": { "type": "string", "description": "Optional personal note (<=500 chars)." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Set via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Set via FieldValue.serverTimestamp()." }
+      },
+      "required": ["visaId", "itemKey", "completed", "createdAt", "updatedAt"]
+    },
+    "StageProgress": {
+      "title": "StageProgress",
+      "description": "Status and note for a visa roadmap stage.",
+      "type": "object",
+      "properties": {
+        "visaId": {
+          "type": "string",
+          "enum": ["student", "duales_studium", "ausbildung", "language_course", "opportunity_card", "eu_blue_card", "family_reunion"],
+          "description": "Visa pathway identifier."
+        },
+        "stageKey": { "type": "string", "description": "Stable roadmap stage key (1-80 chars)." },
+        "status": { "type": "string", "enum": ["NOT_STARTED", "IN_PROGRESS", "COMPLETED"], "description": "Current progress state." },
+        "note": { "type": "string", "description": "Optional personal note (<=500 chars)." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Set via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Set via FieldValue.serverTimestamp()." }
+      },
+      "required": ["visaId", "stageKey", "status", "createdAt", "updatedAt"]
+    },
+    "VisaTask": {
+      "title": "VisaTask",
+      "description": "Custom preparation task created by the user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the owner." },
+        "visaId": {
+          "type": "string",
+          "enum": ["student", "duales_studium", "ausbildung", "language_course", "opportunity_card", "eu_blue_card", "family_reunion"],
+          "description": "Associated visa pathway."
+        },
+        "title": { "type": "string", "description": "Task title (1-120 chars)." },
+        "category": { "type": "string", "enum": ["DOCUMENT", "APPOINTMENT", "FINANCE", "LANGUAGE", "GENERAL"], "description": "Task category." },
+        "dueDate": { "type": "string", "description": "Optional target date string (<=40 chars)." },
+        "note": { "type": "string", "description": "Optional notes (<=500 chars)." },
+        "completed": { "type": "boolean", "description": "Task completion state." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Set via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Set via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "visaId", "title", "category", "completed", "createdAt", "updatedAt"]
+    },
+    "AdvisorConfig": {
+      "title": "AdvisorConfig",
+      "description": "Public advisor contact details editable exclusively by the app owner/admin.",
+      "type": "object",
+      "properties": {
+        "advisorName": { "type": "string", "description": "Advisor display name (1-100 chars)." },
+        "email": { "type": "string", "description": "Advisor Gmail address (3-160 chars)." },
+        "phoneNumber": { "type": "string", "description": "Optional call phone number (<=30 chars)." },
+        "whatsappNumber": { "type": "string", "description": "Optional WhatsApp number (<=30 chars)." },
+        "note": { "type": "string", "description": "Optional availability note (<=300 chars)." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Set via FieldValue.serverTimestamp()." }
+      },
+      "required": ["advisorName", "email", "updatedAt"]
+    },
+    "VisaInquiry": {
+      "title": "VisaInquiry",
+      "description": "Direct user inquiry sent to the advisor inbox, with optional in-app or Gmail reply.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the sender." },
+        "userName": { "type": "string", "description": "Sender display name (1-100 chars)." },
+        "userEmail": { "type": "string", "description": "Sender Gmail address (<=160 chars)." },
+        "userPhone": { "type": "string", "description": "Optional sender phone/WhatsApp (<=30 chars)." },
+        "visaId": {
+          "type": "string",
+          "enum": ["student", "duales_studium", "ausbildung", "language_course", "opportunity_card", "eu_blue_card", "family_reunion"],
+          "description": "Related visa pathway."
+        },
+        "subject": { "type": "string", "description": "Inquiry subject (1-120 chars)." },
+        "message": { "type": "string", "description": "Inquiry body (1-1500 chars)." },
+        "status": { "type": "string", "enum": ["OPEN", "REPLIED", "CLOSED"], "description": "Inquiry workflow status." },
+        "adminReply": { "type": "string", "description": "Optional advisor reply (<=1500 chars)." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Set via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Set via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "userName", "userEmail", "visaId", "subject", "message", "status", "createdAt", "updatedAt"]
+    },
+    "ContactEvent": {
+      "title": "ContactEvent",
+      "description": "Real-time alert logged whenever a signed-in user initiates WhatsApp, Call, or Gmail contact with the advisor from inside the app.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the user who reached out." },
+        "userName": { "type": "string", "description": "Display name of the user (1-100 chars)." },
+        "userEmail": { "type": "string", "description": "Gmail address of the user (<=160 chars)." },
+        "userPhone": { "type": "string", "description": "Optional phone/WhatsApp number of the user (<=30 chars)." },
+        "visaId": {
+          "type": "string",
+          "enum": ["student", "duales_studium", "ausbildung", "language_course", "opportunity_card", "eu_blue_card", "family_reunion"],
+          "description": "User's active visa pathway at the moment of contact."
+        },
+        "channel": { "type": "string", "enum": ["WHATSAPP", "CALL", "EMAIL"], "description": "Contact channel tapped." },
+        "note": { "type": "string", "description": "Optional context label (<=200 chars)." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Set via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "userName", "userEmail", "visaId", "channel", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Per-user profile and selected Germany visa pathway settings. Readable by owner and admin."
+    },
+    "/users/{userId}/checklist_progress/{itemId}": {
+      "schema": { "$ref": "#/entities/ChecklistProgress" },
+      "description": "Per-user document checklist progress across visa pathways. Readable by owner and admin."
+    },
+    "/users/{userId}/stage_progress/{stageId}": {
+      "schema": { "$ref": "#/entities/StageProgress" },
+      "description": "Per-user step-by-step roadmap stage progress. Readable by owner and admin."
+    },
+    "/users/{userId}/tasks/{taskId}": {
+      "schema": { "$ref": "#/entities/VisaTask" },
+      "description": "Per-user personal visa preparation tasks and reminders. Readable by owner and admin."
+    },
+    "/app_config/{docId}": {
+      "schema": { "$ref": "#/entities/AdvisorConfig" },
+      "description": "Advisor contact settings (contact doc). Readable by signed-in users, writable only by admin."
+    },
+    "/inquiries/{inquiryId}": {
+      "schema": { "$ref": "#/entities/VisaInquiry" },
+      "description": "Personal visa inquiries from users to the advisor. Users create/read their own; admin reads/replies to all."
+    },
+    "/contact_events/{eventId}": {
+      "schema": { "$ref": "#/entities/ContactEvent" },
+      "description": "Real-time log of in-app WhatsApp, Call, and Gmail contact taps. Users create their own; only verified admin reads/deletes."
+    }
+  }
+}

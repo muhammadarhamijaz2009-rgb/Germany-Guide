@@ -1,0 +1,6 @@
+{
+  "name": "Germany Guide",
+  "description": "Complete bilingual (Urdu & English) Germany visa guidance and process manager covering Student (Bachelor & Master), Duales Studium, Ausbildung, Language Course, Opportunity Card, EU Blue Card, and Family Reunion visas.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

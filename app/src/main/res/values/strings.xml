@@ -1,0 +1,20 @@
+<resources>
+    <string name="app_name">Germany Guide</string>
+    <string name="action_sign_out">Sign out</string>
+    <string name="action_toggle_language">Switch language</string>
+    <string name="desc_hero_berlin">Illustration of Berlin Brandenburg Gate at golden hour</string>
+    <string name="desc_auth_banner">Illustration of European passport and golden compass</string>
+    <string name="desc_student_pathway">Illustration of a German university courtyard</string>
+    <string name="desc_back">Navigate back</string>
+    <string name="desc_add_task">Add preparation task</string>
+    <string name="desc_delete_task">Delete task</string>
+    <string name="desc_edit_note">Edit personal note</string>
+    <string name="desc_settings">Open profile and settings</string>
+    <string name="desc_quick_assistant">Open Visa Assistant</string>
+    <string name="desc_quick_whatsapp">Contact advisor on WhatsApp</string>
+    <string name="desc_quick_call">Call advisor directly</string>
+    <string name="desc_quick_email">Email advisor via Gmail</string>
+    <string name="desc_admin_panel">Open admin dashboard</string>
+    <string name="desc_theme_mode">Change theme mode</string>
+    <string name="desc_save_contact">Save advisor contact to phone</string>
+</resources>
