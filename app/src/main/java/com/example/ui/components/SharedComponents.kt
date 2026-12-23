@@ -89,12 +89,25 @@ fun GermanAccentBar(modifier: Modifier = Modifier) {
     }
 }
 
+fun themeModeLabel(mode: ThemeMode, isUrdu: Boolean, systemDark: Boolean): String =
+    when (mode) {
+        ThemeMode.SYSTEM -> {
+            if (isUrdu) {
+                if (systemDark) "ڈیوائس کے مطابق (ڈارک)" else "ڈیوائس کے مطابق (لائٹ)"
+            } else {
+                if (systemDark) "Device Default (Dark)" else "Device Default (Light)"
+            }
+        }
+        else -> mode.label.get(isUrdu)
+    }
+
 @Composable
 fun ThemeModeButton(
     themeMode: ThemeMode,
     isUrdu: Boolean,
     onSelectThemeMode: (ThemeMode) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    systemDark: Boolean = isSystemInDarkTheme()
 ) {
     var expanded by remember { mutableStateOf(false) }
     val activeIcon = when (themeMode) {
@@ -136,7 +149,7 @@ fun ThemeModeButton(
                 DropdownMenuItem(
                     text = {
                         Text(
-                            text = mode.label.get(isUrdu),
+                            text = themeModeLabel(mode, isUrdu, systemDark),
                             style = MaterialTheme.typography.bodyMedium.copy(
                                 fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal
                             ),

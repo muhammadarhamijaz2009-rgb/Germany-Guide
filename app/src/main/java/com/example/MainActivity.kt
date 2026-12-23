@@ -1,12 +1,13 @@
 package com.example
 
 import android.app.Activity
+import android.content.res.Configuration
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.runtime.SideEffect
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalView
 import androidx.core.view.WindowCompat
 import androidx.compose.animation.AnimatedContent
@@ -150,7 +151,8 @@ fun GermanyGuideRoot(auth: FirebaseAuth = Firebase.auth) {
     val persistedThemeMode by themeModeFlow.collectAsStateWithLifecycle(initialValue = ThemeMode.SYSTEM)
     var selectedThemeKey by rememberSaveable { mutableStateOf<String?>(null) }
     val themeMode = selectedThemeKey?.let { ThemeMode.fromKey(it) } ?: persistedThemeMode
-    val systemDark = isSystemInDarkTheme()
+    val uiMode = LocalConfiguration.current.uiMode
+    val systemDark = (uiMode and Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES
     val isDarkTheme = when (themeMode) {
         ThemeMode.SYSTEM -> systemDark
         ThemeMode.LIGHT -> false

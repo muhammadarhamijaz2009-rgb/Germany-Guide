@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -46,6 +47,7 @@ import com.example.R
 import com.example.model.AppLanguage
 import com.example.model.ThemeMode
 import com.example.model.UserProfile
+import com.example.ui.components.themeModeLabel
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
@@ -132,6 +134,7 @@ fun ProfileBottomSheet(
                 style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold),
                 color = MaterialTheme.colorScheme.onSurface
             )
+            val systemDark = isSystemInDarkTheme()
             FlowRow(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                 verticalArrangement = Arrangement.spacedBy(4.dp)
@@ -152,7 +155,7 @@ fun ProfileBottomSheet(
                                 modifier = Modifier.size(18.dp)
                             )
                         },
-                        label = { Text(mode.label.get(isUrdu)) },
+                        label = { Text(themeModeLabel(mode, isUrdu, systemDark)) },
                         modifier = Modifier.testTag("profile_theme_${mode.key}")
                     )
                 }
