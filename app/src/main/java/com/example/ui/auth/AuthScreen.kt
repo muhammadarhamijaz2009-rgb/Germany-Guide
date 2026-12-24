@@ -42,6 +42,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -121,7 +122,7 @@ fun attemptAutoSignIn(
         .build()
     scope.launch {
         try {
-            val result = withTimeoutOrNull(3500L) {
+            val result = withTimeoutOrNull(1500L) {
                 credentialManager.getCredential(activity, request).credential
             }
             if (result is CustomCredential && result.type == TYPE_GOOGLE_ID_TOKEN_CREDENTIAL) {
@@ -237,23 +238,18 @@ fun AuthScreen(
 ) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
-    val credentialManager = remember(context) { CredentialManager.create(context) }
 
-    var isCheckingSession by remember { mutableStateOf(true) }
     var isLoading by remember { mutableStateOf(false) }
     var errorMessage by remember { mutableStateOf<String?>(null) }
 
     LaunchedEffect(Unit) {
+        // Wait for the first frame to commit before starting silent Credential Manager IPC.
+        withFrameNanos { }
         attemptAutoSignIn(
             context = context,
-            credentialManager = credentialManager,
-            onAuthSuccess = {
-                isCheckingSession = false
-                onAuthSuccess()
-            },
-            onUnauthenticated = {
-                isCheckingSession = false
-            },
+            credentialManager = CredentialManager.create(context),
+            onAuthSuccess = onAuthSuccess,
+            onUnauthenticated = {},
             scope = scope
         )
     }
@@ -277,40 +273,6 @@ fun AuthScreen(
             .safeDrawingPadding(),
         contentAlignment = Alignment.Center
     ) {
-        if (isCheckingSession) {
-            Column(
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(14.dp),
-                modifier = Modifier.padding(32.dp)
-            ) {
-                Box(
-                    modifier = Modifier
-                        .size(width = 36.dp, height = 6.dp)
-                        .clip(RoundedCornerShape(3.dp))
-                        .background(
-                            Brush.horizontalGradient(listOf(InkObsidian, HeritageCrimson, WarmGold))
-                        )
-                )
-                Text(
-                    text = if (isUrdu) "جرمنی گائیڈ" else "GERMANY GUIDE",
-                    style = MaterialTheme.typography.titleMedium.copy(
-                        fontWeight = FontWeight.Bold,
-                        color = WarmGold
-                    )
-                )
-                CircularProgressIndicator(
-                    color = WarmGold,
-                    strokeWidth = 2.5.dp,
-                    modifier = Modifier.size(30.dp)
-                )
-                Text(
-                    text = if (isUrdu) "محفوظ سیشن چیک کیا جا رہا ہے..." else "Checking your saved session...",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-            }
-            return@Box
-        }
         Column(
             modifier = Modifier
                 .fillMaxSize()
@@ -480,7 +442,7 @@ fun AuthScreen(
                             isLoading = true
                             onGoogleSignInClicked(
                                 context = context,
-                                credentialManager = credentialManager,
+                                credentialManager = CredentialManager.create(context),
                                 isUrdu = isUrdu,
                                 onAuthSuccess = {
                                     isLoading = false

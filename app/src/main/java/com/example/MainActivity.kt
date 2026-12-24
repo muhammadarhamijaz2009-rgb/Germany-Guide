@@ -6,15 +6,9 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.runtime.SideEffect
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalView
 import androidx.core.view.WindowCompat
-import androidx.compose.animation.AnimatedContent
-import androidx.compose.animation.core.tween
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
-import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -30,7 +24,6 @@ import androidx.compose.material.icons.rounded.Checklist
 import androidx.compose.material.icons.rounded.Explore
 import androidx.compose.material.icons.rounded.Home
 import androidx.compose.material.icons.rounded.TaskAlt
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
@@ -161,8 +154,8 @@ fun GermanyGuideRoot(auth: FirebaseAuth = Firebase.auth) {
 
     val view = LocalView.current
     if (!view.isInEditMode) {
-        SideEffect {
-            val window = (view.context as? Activity)?.window ?: return@SideEffect
+        LaunchedEffect(view, isDarkTheme) {
+            val window = (view.context as? Activity)?.window ?: return@LaunchedEffect
             val insetsController = WindowCompat.getInsetsController(window, view)
             insetsController.isAppearanceLightStatusBars = !isDarkTheme
             insetsController.isAppearanceLightNavigationBars = !isDarkTheme
@@ -220,7 +213,6 @@ private fun AuthenticatedApp(
 ) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
-    val credentialManager = remember(context) { CredentialManager.create(context) }
     val isAdmin = remember(userEmail) { userEmail.equals(ADMIN_EMAIL, ignoreCase = true) }
 
     val viewModel: GermanyGuideViewModel = viewModel(
@@ -242,13 +234,6 @@ private fun AuthenticatedApp(
         }
     )
 
-    val assistantViewModel: VisaAssistantViewModel = viewModel(
-        key = "assistant_$currentUserId"
-    )
-    val letterViewModel: MotivationLetterViewModel = viewModel(
-        key = "letter_$currentUserId"
-    )
-
     val profileState by viewModel.profileState.collectAsStateWithLifecycle()
     val checklistState by viewModel.checklistState.collectAsStateWithLifecycle()
     val stageState by viewModel.stageState.collectAsStateWithLifecycle()
@@ -257,11 +242,6 @@ private fun AuthenticatedApp(
     val myInquiriesState by viewModel.myInquiriesState.collectAsStateWithLifecycle()
     val localLanguageOverride by viewModel.localLanguageOverride.collectAsStateWithLifecycle()
     val localVisaOverride by viewModel.localVisaOverride.collectAsStateWithLifecycle()
-
-    val assistantMessages by assistantViewModel.messages.collectAsStateWithLifecycle()
-    val assistantUiState by assistantViewModel.uiState.collectAsStateWithLifecycle()
-    val letterUiState by letterViewModel.uiState.collectAsStateWithLifecycle()
-    val generatedLetterText by letterViewModel.generatedText.collectAsStateWithLifecycle()
 
     val profile = (profileState as? UiState.Success)?.data
     val checklistMap = (checklistState as? UiState.Success)?.data.orEmpty()
@@ -589,19 +569,8 @@ private fun AuthenticatedApp(
                                 },
                                 onShowMessage = { viewModel.showMessage(it) }
                             )
-                        } else if (profileState is UiState.Loading && checklistState is UiState.Loading) {
-                            Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                                CircularProgressIndicator(color = MaterialTheme.colorScheme.secondary)
-                            }
                         } else {
-                            AnimatedContent(
-                                targetState = selectedTab,
-                                transitionSpec = {
-                                    fadeIn(animationSpec = tween(160)) togetherWith fadeOut(animationSpec = tween(120))
-                                },
-                                label = "tab_content_transition"
-                            ) { tabIndex ->
-                                when (tabIndex) {
+                            when (selectedTab) {
                                     0 -> HomeScreen(
                                         isUrdu = isUrdu,
                                         themeMode = themeMode,
@@ -679,44 +648,56 @@ private fun AuthenticatedApp(
                                             viewModel.saveStageStatus(activePathway.id, key, status, note)
                                         }
                                     )
-                                    3 -> ToolsScreen(
-                                        isUrdu = isUrdu,
-                                        activePathway = activePathway,
-                                        docsCompleted = docsCompleted,
-                                        docsTotal = activePathway.checklist.size,
-                                        messages = assistantMessages,
-                                        assistantUiState = assistantUiState,
-                                        letterUiState = letterUiState,
-                                        generatedLetterText = generatedLetterText,
-                                        defaultUserName = profile?.displayName?.ifBlank { userDisplayName } ?: userDisplayName,
-                                        initialTab = toolsInitialTab,
-                                        onSendAssistantMessage = { prompt ->
-                                            assistantViewModel.sendMessage(
-                                                userText = prompt,
-                                                activePathway = activePathway,
-                                                isUrdu = isUrdu,
-                                                docsCompleted = docsCompleted,
-                                                docsTotal = activePathway.checklist.size
-                                            )
-                                        },
-                                        onClearAssistantConversation = { assistantViewModel.clearConversation() },
-                                        onDismissAssistantError = { assistantViewModel.clearError() },
-                                        onGenerateLetter = { request ->
-                                            letterViewModel.generateLetter(request, isUrdu)
-                                        },
-                                        onClearLetter = { letterViewModel.clearLetter() },
-                                        onDismissLetterError = { letterViewModel.dismissError() },
-                                        onSendLetterToAdvisor = { visaTitle, letterText ->
-                                            handleEmailAdvisor(
-                                                "Motivation Letter Review - $visaTitle",
-                                                "Please review my Motivation Letter draft below:\n\n$letterText",
-                                                profile?.phoneNumber.orEmpty()
-                                            )
-                                        },
-                                        onShowMessage = { viewModel.showMessage(it) },
-                                        onToggleLanguage = { viewModel.toggleLanguage(language) },
-                                        onTabChanged = { activeToolTab = it }
-                                    )
+                                    3 -> {
+                                        val assistantViewModel: VisaAssistantViewModel = viewModel(
+                                            key = "assistant_$currentUserId"
+                                        )
+                                        val letterViewModel: MotivationLetterViewModel = viewModel(
+                                            key = "letter_$currentUserId"
+                                        )
+                                        val assistantMessages by assistantViewModel.messages.collectAsStateWithLifecycle()
+                                        val assistantUiState by assistantViewModel.uiState.collectAsStateWithLifecycle()
+                                        val letterUiState by letterViewModel.uiState.collectAsStateWithLifecycle()
+                                        val generatedLetterText by letterViewModel.generatedText.collectAsStateWithLifecycle()
+                                        ToolsScreen(
+                                            isUrdu = isUrdu,
+                                            activePathway = activePathway,
+                                            docsCompleted = docsCompleted,
+                                            docsTotal = activePathway.checklist.size,
+                                            messages = assistantMessages,
+                                            assistantUiState = assistantUiState,
+                                            letterUiState = letterUiState,
+                                            generatedLetterText = generatedLetterText,
+                                            defaultUserName = profile?.displayName?.ifBlank { userDisplayName } ?: userDisplayName,
+                                            initialTab = toolsInitialTab,
+                                            onSendAssistantMessage = { prompt ->
+                                                assistantViewModel.sendMessage(
+                                                    userText = prompt,
+                                                    activePathway = activePathway,
+                                                    isUrdu = isUrdu,
+                                                    docsCompleted = docsCompleted,
+                                                    docsTotal = activePathway.checklist.size
+                                                )
+                                            },
+                                            onClearAssistantConversation = { assistantViewModel.clearConversation() },
+                                            onDismissAssistantError = { assistantViewModel.clearError() },
+                                            onGenerateLetter = { request ->
+                                                letterViewModel.generateLetter(request, isUrdu)
+                                            },
+                                            onClearLetter = { letterViewModel.clearLetter() },
+                                            onDismissLetterError = { letterViewModel.dismissError() },
+                                            onSendLetterToAdvisor = { visaTitle, letterText ->
+                                                handleEmailAdvisor(
+                                                    "Motivation Letter Review - $visaTitle",
+                                                    "Please review my Motivation Letter draft below:\n\n$letterText",
+                                                    profile?.phoneNumber.orEmpty()
+                                                )
+                                            },
+                                            onShowMessage = { viewModel.showMessage(it) },
+                                            onToggleLanguage = { viewModel.toggleLanguage(language) },
+                                            onTabChanged = { activeToolTab = it }
+                                        )
+                                    }
                                     else -> TasksScreen(
                                         isUrdu = isUrdu,
                                         activeVisaId = activePathway.id,
@@ -732,7 +713,6 @@ private fun AuthenticatedApp(
                                         onDeleteTask = { viewModel.deleteTask(it) },
                                         onOpenProfileSheet = { showProfileSheet = true }
                                     )
-                                }
                             }
                         }
 
@@ -776,7 +756,7 @@ private fun AuthenticatedApp(
                 },
                 onSignOut = {
                     performSignOut(
-                        credentialManager = credentialManager,
+                        credentialManager = CredentialManager.create(context),
                         scope = scope
                     )
                 }

@@ -70,6 +70,9 @@ private val AppShapes = Shapes(
     extraLarge = RoundedCornerShape(28.dp),
 )
 
+private val EnglishTypography by lazy { buildAppTypography(isUrdu = false) }
+private val UrduTypography by lazy { buildAppTypography(isUrdu = true) }
+
 @Composable
 fun GermanyGuideTheme(
     isUrdu: Boolean = false,
@@ -78,11 +81,12 @@ fun GermanyGuideTheme(
 ) {
     val colorScheme = if (darkTheme) DarkColorScheme else LightColorScheme
     val layoutDirection = if (isUrdu) LayoutDirection.Rtl else LayoutDirection.Ltr
+    val typography = if (isUrdu) UrduTypography else EnglishTypography
 
     CompositionLocalProvider(LocalLayoutDirection provides layoutDirection) {
         MaterialTheme(
             colorScheme = colorScheme,
-            typography = buildAppTypography(isUrdu = isUrdu),
+            typography = typography,
             shapes = AppShapes,
             content = content
         )

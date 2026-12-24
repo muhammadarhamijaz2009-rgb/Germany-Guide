@@ -234,6 +234,9 @@ fun ReadinessRing(
         animationSpec = spring(stiffness = 260f),
         label = "readiness_ring_anim"
     )
+    val sweepBrush = remember(activeColor) {
+        Brush.sweepGradient(listOf(activeColor, WarmGold, HeritageCrimson, activeColor))
+    }
     Box(
         modifier = modifier.size(size),
         contentAlignment = Alignment.Center
@@ -249,7 +252,7 @@ fun ReadinessRing(
             )
             if (animatedProgress > 0f) {
                 drawArc(
-                    brush = Brush.sweepGradient(listOf(activeColor, WarmGold, HeritageCrimson, activeColor)),
+                    brush = sweepBrush,
                     startAngle = -90f,
                     sweepAngle = animatedProgress * 360f,
                     useCenter = false,
