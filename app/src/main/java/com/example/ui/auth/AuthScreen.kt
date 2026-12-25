@@ -80,6 +80,7 @@ import com.google.firebase.auth.auth
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.tasks.await
 import kotlinx.coroutines.withContext
@@ -243,8 +244,14 @@ fun AuthScreen(
     var errorMessage by remember { mutableStateOf<String?>(null) }
 
     LaunchedEffect(Unit) {
-        // Wait for the first frame to commit before starting silent Credential Manager IPC.
+        if (Firebase.auth.currentUser != null) {
+            onAuthSuccess()
+            return@LaunchedEffect
+        }
+        // Let the first two frames commit and SurfaceSyncGroup finish before Credential Manager IPC.
         withFrameNanos { }
+        withFrameNanos { }
+        delay(450L)
         attemptAutoSignIn(
             context = context,
             credentialManager = CredentialManager.create(context),
@@ -376,8 +383,8 @@ fun AuthScreen(
                     .padding(horizontal = 20.dp),
                 shape = RoundedCornerShape(26.dp),
                 color = MaterialTheme.colorScheme.surface,
-                tonalElevation = 4.dp,
-                shadowElevation = 8.dp
+                tonalElevation = 2.dp,
+                shadowElevation = 2.dp
             ) {
                 Column(
                     modifier = Modifier.padding(24.dp),

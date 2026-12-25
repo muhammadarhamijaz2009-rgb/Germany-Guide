@@ -157,8 +157,13 @@ fun GermanyGuideRoot(auth: FirebaseAuth = Firebase.auth) {
         LaunchedEffect(view, isDarkTheme) {
             val window = (view.context as? Activity)?.window ?: return@LaunchedEffect
             val insetsController = WindowCompat.getInsetsController(window, view)
-            insetsController.isAppearanceLightStatusBars = !isDarkTheme
-            insetsController.isAppearanceLightNavigationBars = !isDarkTheme
+            val wantLightBars = !isDarkTheme
+            if (insetsController.isAppearanceLightStatusBars != wantLightBars) {
+                insetsController.isAppearanceLightStatusBars = wantLightBars
+            }
+            if (insetsController.isAppearanceLightNavigationBars != wantLightBars) {
+                insetsController.isAppearanceLightNavigationBars = wantLightBars
+            }
         }
     }
 

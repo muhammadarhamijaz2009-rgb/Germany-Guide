@@ -1,0 +1,2179 @@
+{
+  "app": {
+    "name": "Germany Guide",
+    "androidApplicationId": "com.aistudio.germanyvisa.krmvqz",
+    "languages": [
+      {
+        "code": "en",
+        "label": "English",
+        "dir": "ltr"
+      },
+      {
+        "code": "ur",
+        "label": "اردو",
+        "dir": "rtl"
+      }
+    ],
+    "themeModes": [
+      {
+        "key": "system",
+        "label": {
+          "en": "Device Default",
+          "ur": "ڈیوائس کے مطابق"
+        }
+      },
+      {
+        "key": "light",
+        "label": {
+          "en": "Day Mode",
+          "ur": "ڈے موڈ"
+        }
+      },
+      {
+        "key": "dark",
+        "label": {
+          "en": "Night Mode",
+          "ur": "نائٹ موڈ"
+        }
+      }
+    ]
+  },
+  "advisor": {
+    "name": "Muhammad Arham",
+    "email": "muhammadarhamijaz2009@gmail.com",
+    "phoneNumber": "+923158728953",
+    "whatsappNumber": "+923158728953"
+  },
+  "palette": {
+    "InkObsidian": "#1A1D24",
+    "InkCharcoal": "#282D38",
+    "WarmGold": "#C8921F",
+    "WarmGoldLight": "#EAB348",
+    "WarmGoldContainer": "#F9EED6",
+    "WarmGoldContainerDark": "#3E3012",
+    "HeritageCrimson": "#A62B2B",
+    "HeritageCrimsonSoft": "#D65A5A",
+    "HeritageCrimsonContainer": "#F8E3E3",
+    "HeritageCrimsonContainerDark": "#421919",
+    "ParchmentBackground": "#FAF8F3",
+    "ParchmentSurface": "#FFFFFF",
+    "ParchmentSurfaceVariant": "#F0ECE3",
+    "ParchmentOutline": "#D9D2C5",
+    "ParchmentOutlineVariant": "#EAE4D8",
+    "SlateBackgroundDark": "#111419",
+    "SlateSurfaceDark": "#1A1E26",
+    "SlateSurfaceVariantDark": "#242934",
+    "SlateOutlineDark": "#3A414E",
+    "SlateOutlineVariantDark": "#2A303C",
+    "CreamText": "#F2EEE6",
+    "CreamTextMuted": "#B5B0A6",
+    "InkTextMuted": "#5D6370",
+    "StatusSuccess": "#2E6F4E",
+    "StatusSuccessContainer": "#E2F1E8",
+    "StatusSuccessDark": "#66B98D",
+    "StatusSuccessContainerDark": "#1A3527",
+    "StatusInfo": "#2B5B84",
+    "StatusInfoContainer": "#E1ECF5"
+  },
+  "tools": [
+    {
+      "id": "advisor",
+      "label": {
+        "en": "Advisor",
+        "ur": "مشیر"
+      }
+    },
+    {
+      "id": "letter",
+      "label": {
+        "en": "Letter",
+        "ur": "لیٹر"
+      }
+    },
+    {
+      "id": "points",
+      "label": {
+        "en": "Points",
+        "ur": "پوائنٹس"
+      }
+    },
+    {
+      "id": "cost_calc",
+      "label": {
+        "en": "Cost Calc",
+        "ur": "لاگت"
+      }
+    },
+    {
+      "id": "interview",
+      "label": {
+        "en": "Interview",
+        "ur": "انٹرویو"
+      }
+    }
+  ],
+  "pathways": [
+    {
+      "id": "student",
+      "code": "§ 16b",
+      "title": {
+        "en": "Student Visa (Bachelor & Master)",
+        "ur": "اسٹوڈنٹ ویزا (بیچلر اور ماسٹرز)"
+      },
+      "subtitle": {
+        "en": "Public & private German universities",
+        "ur": "جرمن سرکاری اور نجی یونیورسٹیاں"
+      },
+      "overview": {
+        "en": "Study a tuition-free public Bachelor's or Master's degree in Germany with up to 140 full days (or 280 half days) of part-time student work rights per year, plus an 18-month job-seeker visa after graduation.",
+        "ur": "جرمنی کی سرکاری یونیورسٹیوں میں کم یا بغیر ٹیوشن فیس کے بیچلر یا ماسٹرز کی تعلیم حاصل کریں۔ پڑھائی کے دوران سال میں 140 مکمل دن (یا 280 نصف دن) پارٹ ٹائم کام کی اجازت اور ڈگری کے بعد 18 ماہ کا جاب سیکر ویزا ملتا ہے۔"
+      },
+      "processingTime": {
+        "en": "6 – 12 weeks",
+        "ur": "6 تا 12 ہفتے"
+      },
+      "financialRequirement": {
+        "en": "€11,904 / year (€992/mo)",
+        "ur": "11,904 یورو سالانہ (992 ماہانہ)"
+      },
+      "languageRequirement": {
+        "en": "IELTS 6.0–6.5 or German B2/C1",
+        "ur": "آئی ای ایل ٹی ایس 6.0–6.5 یا جرمن B2/C1"
+      },
+      "visaFeeEur": 75,
+      "blockedAccountRequiredEur": 11904,
+      "eligibilityPoints": [
+        {
+          "en": "Recognized university admission (Zulassungsbescheid) or Studienkolleg invite",
+          "ur": "تسلیم شدہ یونیورسٹی کا ایڈمیشن لیٹر یا اسٹوڈین کولیگ دعوت نامہ"
+        },
+        {
+          "en": "Academic records meeting Anabin / H+ status (12 years + 1yr univ or Studienkolleg for Bachelor)",
+          "ur": "اینابِن کے مطابق تعلیمی اہلیت (بیچلر کے لیے 13 سالہ تعلیم یا اسٹوڈین کولیگ)"
+        },
+        {
+          "en": "Proof of sufficient funds via Blocked Account (Sperrkonto) or scholarship",
+          "ur": "بلاکڈ اکاؤنٹ یا اسکالرشپ کے ذریعے مالی ثبوت"
+        },
+        {
+          "en": "Valid statutory or incoming travel health insurance",
+          "ur": "منظور شدہ ہیلتھ انشورنس اور ٹریول انشورنس"
+        }
+      ],
+      "stages": [
+        {
+          "key": "research_programs",
+          "stepNumber": 1,
+          "title": {
+            "en": "Shortlist Universities & Check Anabin",
+            "ur": "یونیورسٹیاں منتخب کریں اور اینابِن چیک کریں"
+          },
+          "summary": {
+            "en": "Search DAAD database for English or German-taught programs matching your GPA, credits, and deadlines.",
+            "ur": "ڈی اے اے ڈی پورٹل پر اپنے گریڈز اور ڈیڈ لائن کے مطابق انگریزی یا جرمن پروگرامز تلاش کریں۔"
+          },
+          "durationEstimate": {
+            "en": "2 – 4 weeks",
+            "ur": "2 تا 4 ہفتے"
+          }
+        },
+        {
+          "key": "language_tests",
+          "stepNumber": 2,
+          "title": {
+            "en": "Complete IELTS / TestDaF / Goethe",
+            "ur": "آئی ای ایل ٹی ایس یا جرمن زبان کا امتحان مکمل کریں"
+          },
+          "summary": {
+            "en": "Most English Master's programs ask for IELTS 6.5 (no band < 6.0). German-taught degrees require B2–C1.",
+            "ur": "انگریزی ماسٹرز کے لیے عموماً آئی ای ایل ٹی ایس 6.5 درکار ہے، جبکہ جرمن پروگرامز کے لیے B2 تا C1۔"
+          },
+          "durationEstimate": {
+            "en": "4 – 8 weeks",
+            "ur": "4 تا 8 ہفتے"
+          }
+        },
+        {
+          "key": "attestation_admission",
+          "stepNumber": 3,
+          "title": {
+            "en": "Attest Degrees & Submit Applications",
+            "ur": "اسناد کی تصدیق اور داخلہ درخواستیں جمع کروائیں"
+          },
+          "summary": {
+            "en": "Prepare HEC/IBCC/MOFA attestations as applicable and apply via uni-assist or directly on university portals.",
+            "ur": "ایچ ای سی/آئی بی سی سی/موفا کی تصدیق کروائیں اور یونی اسسٹ یا یونیورسٹی پورٹل پر اپلائی کریں۔"
+          },
+          "durationEstimate": {
+            "en": "4 – 10 weeks",
+            "ur": "4 تا 10 ہفتے"
+          }
+        },
+        {
+          "key": "blocked_account_insurance",
+          "stepNumber": 4,
+          "title": {
+            "en": "Open Blocked Account & Health Insurance",
+            "ur": "بلاکڈ اکاؤنٹ اور ہیلتھ انشورنس کھلوائیں"
+          },
+          "summary": {
+            "en": "Transfer €11,904 into Expatrio, Fintiba, or Coracle and secure TK/Barmer/AOK incoming insurance bundle.",
+            "ur": "ایکسپیٹریو، فنٹیبا یا کوریکل میں 11,904 یورو جمع کروائیں اور ہیلتھ انشورنس حاصل کریں۔"
+          },
+          "durationEstimate": {
+            "en": "1 – 2 weeks",
+            "ur": "1 تا 2 ہفتے"
+          }
+        },
+        {
+          "key": "embassy_appointment",
+          "stepNumber": 5,
+          "title": {
+            "en": "Embassy / Consular Portal & Interview",
+            "ur": "سفارتخانہ اپوائنٹمنٹ اور انٹرویو"
+          },
+          "summary": {
+            "en": "Register on the German Embassy / Consular Services Portal, pay €75 visa fee, submit biometrics, and attend your interview.",
+            "ur": "جرمن سفارتخانے کے پورٹل پر رجسٹریشن کروائیں، 75 یورو فیس ادا کریں اور انٹرویو دیں۔"
+          },
+          "durationEstimate": {
+            "en": "6 – 12 weeks",
+            "ur": "6 تا 12 ہفتے"
+          }
+        },
+        {
+          "key": "arrival_anmeldung",
+          "stepNumber": 6,
+          "title": {
+            "en": "Arrival, Anmeldung & Residence Permit",
+            "ur": "آمد، ایڈریس رجسٹریشن (Anmeldung) اور ریزیڈنس پرمٹ"
+          },
+          "summary": {
+            "en": "Register your address within 14 days, activate your blocked account payout, and enroll at the university.",
+            "ur": "14 دن کے اندر پتہ رجسٹر کروائیں، بلاکڈ اکاؤنٹ کی ماہانہ ادائیگی فعال کریں اور یونیورسٹی میں اندراج مکمل کریں۔"
+          },
+          "durationEstimate": {
+            "en": "2 – 6 weeks",
+            "ur": "2 تا 6 ہفتے"
+          }
+        }
+      ],
+      "checklist": [
+        {
+          "key": "passport",
+          "title": {
+            "en": "Valid Passport (2 Copies)",
+            "ur": "درست پاسپورٹ (2 کاپیاں)"
+          },
+          "description": {
+            "en": "At least 12 months validity with 2 blank visa pages.",
+            "ur": "کم از کم 12 ماہ کی میعاد اور 2 خالی صفحات۔"
+          },
+          "tip": {
+            "en": "Keep old passports handy if they show prior travel history.",
+            "ur": "پرانے پاسپورٹ بھی ساتھ رکھیں۔"
+          },
+          "required": true
+        },
+        {
+          "key": "admission_letter",
+          "title": {
+            "en": "University Admission Letter",
+            "ur": "یونیورسٹی کا داخلہ لیٹر"
+          },
+          "description": {
+            "en": "Official unconditional or conditional Zulassungsbescheid.",
+            "ur": "یونیورسٹی کا باضابطہ ایڈمیشن لیٹر۔"
+          },
+          "tip": {
+            "en": "Verify the language of instruction is clearly stated.",
+            "ur": "پروگرام کی زبان کا ذکر یقینی بنائیں۔"
+          },
+          "required": true
+        },
+        {
+          "key": "blocked_account_proof",
+          "title": {
+            "en": "Blocked Account Confirmation (Sperrkonto)",
+            "ur": "بلاکڈ اکاؤنٹ کی تصدیق"
+          },
+          "description": {
+            "en": "Proof showing €11,904 deposited (€992/month payout).",
+            "ur": "11,904 یورو جمع ہونے کی سرکاری رسید۔"
+          },
+          "tip": {
+            "en": "Use the official PDF showing your name, passport number, and IBAN.",
+            "ur": "نام اور پاسپورٹ نمبر کی درستی چیک کریں۔"
+          },
+          "required": true
+        },
+        {
+          "key": "academic_transcripts",
+          "title": {
+            "en": "Attested Degrees & Transcripts",
+            "ur": "تصدیق شدہ ڈگریاں اور ٹرانسکرپٹس"
+          },
+          "description": {
+            "en": "Matric/O-Level, Inter/A-Level, Bachelor's degrees and marksheets.",
+            "ur": "میٹرک، انٹر اور بیچلر کی تمام اسناد اور رزلٹ کارڈز۔"
+          },
+          "tip": {
+            "en": "Bring originals plus two sets of A4 single-sided photocopies.",
+            "ur": "اصل اسناد اور دو سیٹ فوٹو کاپیاں لے جائیں۔"
+          },
+          "required": true
+        },
+        {
+          "key": "language_certificate",
+          "title": {
+            "en": "Language Proof (IELTS / German)",
+            "ur": "زبان کا سرٹیفکیٹ (IELTS / جرمن)"
+          },
+          "description": {
+            "en": "Official certificate not older than 2 years (or per embassy rule).",
+            "ur": "2 سال سے کم پرانا سرٹیفکیٹ۔"
+          },
+          "tip": {
+            "en": "MOI letters alone are often not accepted by embassies.",
+            "ur": "صرف ایم او آئی خط اکثر کافی نہیں ہوتا۔"
+          },
+          "required": true
+        },
+        {
+          "key": "motivation_letter",
+          "title": {
+            "en": "Motivation Letter (SOP) & Tabular CV",
+            "ur": "موٹیویشن لیٹر اور سی وی"
+          },
+          "description": {
+            "en": "Clear 1–2 page study plan explaining why Germany and this course.",
+            "ur": "1 سے 2 صفحات کا واضح اسٹڈی پلان اور تاریخ وار سی وی۔"
+          },
+          "tip": {
+            "en": "Mention exact modules and career plans in your own words.",
+            "ur": "پروگرام کے مضامین اور مستقبل کے منصوبے واضح لکھیں۔"
+          },
+          "required": true
+        },
+        {
+          "key": "health_insurance",
+          "title": {
+            "en": "Travel & Health Insurance",
+            "ur": "ٹریول اور ہیلتھ انشورنس"
+          },
+          "description": {
+            "en": "Coverage for at least 90 days from planned arrival date.",
+            "ur": "آمد کی تاریخ سے کم از کم 90 دن کی کوریج۔"
+          },
+          "tip": {
+            "en": "Ensure incoming insurance matches statutory student insurance.",
+            "ur": "پبلک اسٹوڈنٹ انشورنس کا پری-سرٹیفکیٹ ساتھ رکھیں۔"
+          },
+          "required": true
+        },
+        {
+          "key": "biometric_photos",
+          "title": {
+            "en": "Biometric Passport Photos (3)",
+            "ur": "بائیومیٹرک تصاویر (3 عدد)"
+          },
+          "description": {
+            "en": "35×45 mm, light grey/white background, taken within 6 months.",
+            "ur": "35×45 ملی میٹر، ہلکا پس منظر، گزشتہ 6 ماہ میں لی گئی۔"
+          },
+          "tip": {
+            "en": "Do not smile or wear glasses; keep ears visible where possible.",
+            "ur": "چشمہ اتار کر اور سنجیدہ چہرے کے ساتھ تصویر بنوائیں۔"
+          },
+          "required": true
+        }
+      ],
+      "faqs": [
+        {
+          "question": {
+            "en": "Can I work part-time on a Student Visa?",
+            "ur": "کیا اسٹوڈنٹ ویزا پر پارٹ ٹائم کام کیا جا سکتا ہے؟"
+          },
+          "answer": {
+            "en": "Yes. Students may work up to 140 full days or 280 half days per calendar year (roughly 20 hours/week during semester).",
+            "ur": "جی ہاں، طلبہ سال میں 140 مکمل دن یا 280 نصف دن (سمسٹر میں تقریباً 20 گھنٹے فی ہفتہ) کام کر سکتے ہیں۔"
+          }
+        },
+        {
+          "question": {
+            "en": "Do public German universities charge tuition?",
+            "ur": "کیا جرمن سرکاری یونیورسٹیوں کی ٹیوشن فیس ہوتی ہے؟"
+          },
+          "answer": {
+            "en": "Most public universities are tuition-free even for international students, except small semester contributions (€150–€400) and non-EU fees in Baden-Württemberg / select TUM programs.",
+            "ur": "زیادہ تر سرکاری یونیورسٹیاں مفت ہیں؛ صرف سمسٹر کنٹری بیوشن (150 تا 400 یورو) ہوتا ہے۔ تاہم باڈن ورٹمبرگ اور چند خاص پروگرامز میں فیس لاگو ہو سکتی ہے۔"
+          }
+        }
+      ],
+      "contractGuide": null
+    },
+    {
+      "id": "duales_studium",
+      "code": "§ 16b Dual",
+      "title": {
+        "en": "Duales Studium (Dual Study Program)",
+        "ur": "ڈول اسٹوڈیم (تعلیم اور ملازمت)"
+      },
+      "subtitle": {
+        "en": "Paid Bachelor degree + company training",
+        "ur": "تنخواہ دار بیچلر ڈگری + عملی ملازمت"
+      },
+      "overview": {
+        "en": "Combine an accredited German Bachelor's degree (e.g., at DHBW, Hochschulen, or Universities of Applied Sciences) with hands-on paid work at a partner company. You alternate between theory semesters and practical company phases while earning roughly €1,000–€1,500 gross/month — with high job security after graduation.",
+        "ur": "جرمنی میں منظور شدہ یونیورسٹی (جیسے DHBW یا اپلائیڈ سائنسز یونیورسٹی) کی بیچلر ڈگری اور ایک پارٹنر کمپنی میں باقاعدہ ملازمت ساتھ ساتھ مکمل کریں۔ ہر 3 ماہ بعد تھیوری اور پریکٹیکل سمسٹر بدلتا ہے، ماہانہ تقریباً 1,000 تا 1,500 یورو تنخواہ ملتی ہے، اور ڈگری کے بعد مستقل ملازمت کے امکانات بہت زیادہ ہوتے ہیں۔"
+      },
+      "processingTime": {
+        "en": "6 – 12 weeks",
+        "ur": "6 تا 12 ہفتے"
+      },
+      "financialRequirement": {
+        "en": "Contract €992+/mo (or Blocked diff.)",
+        "ur": "معاہدہ 992+ یورو ماہانہ یا فرق کی بلاکنگ"
+      },
+      "languageRequirement": {
+        "en": "German B2/C1 (some English IT/Bus.)",
+        "ur": "جرمن B2/C1 (کچھ انگریزی آئی ٹی/بزنس پروگرامز)"
+      },
+      "visaFeeEur": 75,
+      "blockedAccountRequiredEur": 0,
+      "eligibilityPoints": [
+        {
+          "en": "Direct or indirect German university entrance qualification (HZB / 13 yrs education or Studienkolleg)",
+          "ur": "جرمن یونیورسٹی داخلے کی اہلیت (HZB / 13 سالہ تعلیم یا اسٹوڈین کولیگ)"
+        },
+        {
+          "en": "Signed Study & Training Contract (Studien- und Ausbildungsvertrag) with a partner German company",
+          "ur": "جرمن پارٹنر کمپنی کے ساتھ دستخط شدہ ڈول اسٹوڈیم معاہدہ"
+        },
+        {
+          "en": "Enrollment or confirmation from the partnered university / Duale Hochschule (e.g., DHBW)",
+          "ur": "متعلقہ یونیورسٹی یا DHBW کی جانب سے داخلے کی تصدیق"
+        },
+        {
+          "en": "German B2/C1 certificate (TestDaF, Goethe, DSH, Telc) or IELTS for English-taught dual tracks",
+          "ur": "جرمن B2/C1 سرٹیفکیٹ یا انگریزی پروگرامز کے لیے IELTS"
+        },
+        {
+          "en": "Sufficient monthly stipend (€992+/mo) or blocked account covering any shortfall",
+          "ur": "992+ یورو ماہانہ تنخواہ یا کمی کی صورت میں بلاکڈ اکاؤنٹ"
+        }
+      ],
+      "stages": [
+        {
+          "key": "check_hzb_anabin",
+          "stepNumber": 1,
+          "title": {
+            "en": "Check University Eligibility (Anabin / HZB)",
+            "ur": "تعلیمی اہلیت اور اینابِن چیک کریں"
+          },
+          "summary": {
+            "en": "Confirm if your school diploma gives direct access to German Bachelor's programs or if 1 year of university / Studienkolleg is needed.",
+            "ur": "تصدیق کریں کہ آیا آپ کی سند سے براہِ راست داخلہ مل سکتا ہے یا 1 سالہ یونیورسٹی/اسٹوڈین کولیگ درکار ہے۔"
+          },
+          "durationEstimate": {
+            "en": "1 – 2 weeks",
+            "ur": "1 تا 2 ہفتے"
+          }
+        },
+        {
+          "key": "language_prep",
+          "stepNumber": 2,
+          "title": {
+            "en": "Complete German B2 / C1 (or IELTS)",
+            "ur": "جرمن B2/C1 (یا IELTS) مکمل کریں"
+          },
+          "summary": {
+            "en": "Most Duales Studium programs are taught in German and require B2–C1. Only a few private/IT tracks run in English.",
+            "ur": "زیادہ تر ڈول اسٹوڈیم پروگرام جرمن زبان میں ہوتے ہیں اور B2 تا C1 مانگتے ہیں۔ کچھ خاص آئی ٹی/بزنس پروگرام انگریزی میں ہیں۔"
+          },
+          "durationEstimate": {
+            "en": "6 – 12 months",
+            "ur": "6 تا 12 ماہ"
+          }
+        },
+        {
+          "key": "apply_partner_company",
+          "stepNumber": 3,
+          "title": {
+            "en": "Apply to Partner Companies (12 Mo Ahead)",
+            "ur": "پارٹنر کمپنیوں میں 12 ماہ پہلے اپلائی کریں"
+          },
+          "summary": {
+            "en": "Unlike normal degrees, you apply directly to the employer FIRST (often 9–15 months before the October intake) using a German CV and Anschreiben.",
+            "ur": "عام ڈگری کے برعکس پہلے پارٹنر کمپنی میں براہِ راست اپلائی کریں (عموماً اکتوبر انٹیک سے 9 تا 15 ماہ پہلے)۔"
+          },
+          "durationEstimate": {
+            "en": "2 – 6 months",
+            "ur": "2 تا 6 ماہ"
+          }
+        },
+        {
+          "key": "contract_and_uni",
+          "stepNumber": 4,
+          "title": {
+            "en": "Sign Contract & Register at University",
+            "ur": "معاہدے پر دستخط اور یونیورسٹی میں اندراج"
+          },
+          "summary": {
+            "en": "Once hired, the company gives you a dual study contract and reserves your seat at its partnered university (e.g., DHBW, IU, HTW).",
+            "ur": "انتخاب کے بعد کمپنی آپ کو معاہدہ دیتی ہے اور اپنی پارٹنر یونیورسٹی میں آپ کی سیٹ کنفرم کروا دیتی ہے۔"
+          },
+          "durationEstimate": {
+            "en": "3 – 6 weeks",
+            "ur": "3 تا 6 ہفتے"
+          }
+        },
+        {
+          "key": "visa_application",
+          "stepNumber": 5,
+          "title": {
+            "en": "Health Insurance & Embassy Visa Filing",
+            "ur": "ہیلتھ انشورنس اور سفارتخانہ ویزا درخواست"
+          },
+          "summary": {
+            "en": "Submit your contract, university confirmation, HZB/attested degrees, and language proof on the Consular Services Portal.",
+            "ur": "معاہدہ، یونیورسٹی تصدیق، تصدیق شدہ اسناد اور زبان کا سرٹیفکیٹ سفارتخانے کے پورٹل پر جمع کروائیں۔"
+          },
+          "durationEstimate": {
+            "en": "6 – 12 weeks",
+            "ur": "6 تا 12 ہفتے"
+          }
+        }
+      ],
+      "checklist": [
+        {
+          "key": "passport",
+          "title": {
+            "en": "Valid Passport (2 Copies)",
+            "ur": "درست پاسپورٹ (2 کاپیاں)"
+          },
+          "description": {
+            "en": "At least 12 months validity with 2 blank visa pages.",
+            "ur": "کم از کم 12 ماہ کی میعاد اور 2 خالی صفحات۔"
+          },
+          "tip": {
+            "en": "Keep old passports handy if they show prior travel history.",
+            "ur": "پرانے پاسپورٹ بھی ساتھ رکھیں۔"
+          },
+          "required": true
+        },
+        {
+          "key": "dual_contract",
+          "title": {
+            "en": "Signed Dual Study Contract",
+            "ur": "دستخط شدہ ڈول اسٹوڈیم معاہدہ"
+          },
+          "description": {
+            "en": "Official Studien-/Ausbildungsvertrag showing company, degree, dates, and monthly salary.",
+            "ur": "کمپنی، ڈگری، تاریخوں اور ماہانہ تنخواہ والا سرکاری معاہدہ۔"
+          },
+          "tip": {
+            "en": "Check whether tuition/semester fees are paid by the employer.",
+            "ur": "چیک کریں کہ سمسٹر/ٹیوشن فیس کمپنی ادا کرے گی یا نہیں۔"
+          },
+          "required": true
+        },
+        {
+          "key": "uni_confirmation",
+          "title": {
+            "en": "Partner University Confirmation",
+            "ur": "پارٹنر یونیورسٹی کی داخلہ تصدیق"
+          },
+          "description": {
+            "en": "Official admission or reservation letter from DHBW / Hochschule.",
+            "ur": "DHBW یا متعلقہ یونیورسٹی کا داخلہ یا ریزرویشن لیٹر۔"
+          },
+          "tip": {
+            "en": "Often issued directly after signing the company contract.",
+            "ur": "یہ عموماً معاہدے کے فوراً بعد ملتا ہے۔"
+          },
+          "required": true
+        },
+        {
+          "key": "hzb_transcripts",
+          "title": {
+            "en": "HZB / Attested Academic Degrees",
+            "ur": "تعلیمی اسناد اور مساوات (Anabin/HZB)"
+          },
+          "description": {
+            "en": "Matric, Inter (plus 1st yr university or Studienkolleg if required) attested & translated.",
+            "ur": "میٹرک، انٹر اور ضروری اضافی تعلیم کی تصدیق شدہ کاپیاں اور ترجمہ۔"
+          },
+          "tip": {
+            "en": "Include an Anabin printout or uni-assist VPD if applicable.",
+            "ur": "اینابِن پرنٹ آؤٹ یا VPD ساتھ لگائیں۔"
+          },
+          "required": true
+        },
+        {
+          "key": "language_proof",
+          "title": {
+            "en": "German B2/C1 or IELTS Certificate",
+            "ur": "زبان کا سرٹیفکیٹ (جرمن B2/C1 یا IELTS)"
+          },
+          "description": {
+            "en": "Goethe, Telc, TestDaF, DSH, or IELTS matching the program language.",
+            "ur": "پروگرام کی زبان کے مطابق مصدقہ سرٹیفکیٹ۔"
+          },
+          "tip": {
+            "en": "Confirm all required sub-scores are passed.",
+            "ur": "تمام ماڈیولز پاس ہونا چیک کریں۔"
+          },
+          "required": true
+        },
+        {
+          "key": "financial_insurance",
+          "title": {
+            "en": "Salary Proof / Blocked Diff. + Insurance",
+            "ur": "تنخواہ ثبوت / بلاکنگ اور ہیلتھ انشورنس"
+          },
+          "description": {
+            "en": "Show €992+/month stipend (or blocked shortfall) plus statutory/travel health insurance.",
+            "ur": "992+ یورو ماہانہ تنخواہ یا کمی کی بلاکنگ اور ہیلتھ انشورنس۔"
+          },
+          "tip": {
+            "en": "Dual students normally qualify for statutory German health insurance.",
+            "ur": "ڈول اسٹوڈنٹس کو عموماً جرمن پبلک ہیلتھ انشورنس ملتی ہے۔"
+          },
+          "required": true
+        }
+      ],
+      "faqs": [
+        {
+          "question": {
+            "en": "What is the difference between Duales Studium and Ausbildung?",
+            "ur": "ڈول اسٹوڈیم اور آؤسبلڈنگ میں کیا فرق ہے؟"
+          },
+          "answer": {
+            "en": "Ausbildung is a practical vocational qualification (requires Matric/Inter & B1 German). Duales Studium awards a full university Bachelor's degree (B.Sc./B.A./B.Eng.) alongside paid company training — so it requires higher school eligibility (HZB) and usually B2/C1 German.",
+            "ur": "آؤسبلڈنگ پیشہ ورانہ تربیت (میٹرک/انٹر اور B1 جرمن) ہے، جبکہ ڈول اسٹوڈیم میں باقاعدہ یونیورسٹی کی بیچلر ڈگری (B.Sc./B.A./B.Eng.) اور کمپنی ملازمت دونوں ملتی ہیں — اس کے لیے HZB اہلیت اور عموماً B2/C1 جرمن درکار ہوتی ہے۔"
+          }
+        },
+        {
+          "question": {
+            "en": "Do I need a Blocked Account for Duales Studium?",
+            "ur": "کیا ڈول اسٹوڈیم کے لیے بلاکڈ اکاؤنٹ ضروری ہے؟"
+          },
+          "answer": {
+            "en": "If your contract pays at least €992/month (net/gross per embassy guidance), most embassies waive the full blocked account. If it pays less, you only block the yearly difference.",
+            "ur": "اگر آپ کے معاہدے میں ماہانہ 992+ یورو تنخواہ درج ہے تو عام طور پر مکمل بلاکڈ اکاؤنٹ کی ضرورت نہیں ہوتی۔ اگر کم ہو تو صرف فرق کی رقم بلاک کرنی پڑتی ہے۔"
+          }
+        },
+        {
+          "question": {
+            "en": "Are there English-taught Duales Studium programs?",
+            "ur": "کیا انگریزی میں بھی ڈول اسٹوڈیم پروگرام ملتے ہیں؟"
+          },
+          "answer": {
+            "en": "Yes, a limited number exist (mostly in Computer Science, Data, and International Business at universities like IU, EU|FH, or select DHBW tracks), though German B2+ unlocks far more paid employer slots.",
+            "ur": "جی ہاں، چند محدود پروگرام انگریزی میں بھی موجود ہیں (خاص کر آئی ٹی اور انٹرنیشنل بزنس میں)، تاہم جرمن B2/C1 سے مواقع کئی گنا بڑھ جاتے ہیں۔"
+          }
+        }
+      ],
+      "contractGuide": {
+        "headline": {
+          "en": "How to Get a Duales Studium Partner Company Contract",
+          "ur": "ڈول اسٹوڈیم کے لیے جرمن پارٹنر کمپنی سے معاہدہ کیسے حاصل کریں"
+        },
+        "intro": {
+          "en": "For Duales Studium, the partner company IS your gateway — apply directly to employers 9–15 months before the October intake and secure your university seat through them.",
+          "ur": "ڈول اسٹوڈیم میں پہلے پارٹنر کمپنی میں انتخاب ضروری ہے۔ اکتوبر انٹیک سے 9 تا 15 ماہ پہلے کمپنیوں میں براہِ راست اپلائی کریں اور انہی کے ذریعے یونیورسٹی میں داخلہ پائیں۔"
+        },
+        "steps": [
+          {
+            "stepNumber": 1,
+            "title": {
+              "en": "Pick Study Model (Ausbildungs- vs. Praxisintegriert)",
+              "ur": "پروگرام کی قسم منتخب کریں"
+            },
+            "detail": {
+              "en": "Praxisintegriert awards a Bachelor's degree + practical company blocks (most popular). Ausbildungsintegriert awards BOTH a Bachelor's degree and a vocational certificate.",
+              "ur": "Praxisintegriert میں ڈگری + عملی تجربہ ملتا ہے (سب سے مقبول)۔ Ausbildungsintegriert میں ڈگری اور ووکیشنل سرٹیفکیٹ دونوں ملتے ہیں۔"
+            }
+          },
+          {
+            "stepNumber": 2,
+            "title": {
+              "en": "Verify HZB & Language Level Early",
+              "ur": "تعلیمی اہلیت (HZB) اور زبان کی تصدیق کریں"
+            },
+            "detail": {
+              "en": "Employers want proof you can legally enroll at the partnered university. Check Anabin and aim for German B2/C1 (or strong IELTS for English tracks).",
+              "ur": "اینابِن پر چیک کریں کہ آپ یونیورسٹی داخلے کے اہل ہیں، اور جرمن B2/C1 (یا انگریزی پروگرام کے لیے IELTS) کا سرٹیفکیٹ تیار رکھیں۔"
+            }
+          },
+          {
+            "stepNumber": 3,
+            "title": {
+              "en": "Shortlist Partner Companies via Official Portals",
+              "ur": "سرکاری پورٹلز پر پارٹنر کمپنیاں تلاش کریں"
+            },
+            "detail": {
+              "en": "Browse DHBW, Wegweiser Duales Studium, and Hochschule partner lists in IT, Engineering, Finance, Supply Chain, and Business — big firms (Siemens, Bosch, SAP, BMW, DHL) open slots over a year early.",
+              "ur": "DHBW اور دیگر سرکاری پورٹلز پر آئی ٹی، انجینئرنگ، فنانس اور بزنس کی پارٹنر کمپنیاں تلاش کریں۔ بڑی کمپنیاں ایک سال سے پہلے بھرتی کھول دیتی ہیں۔"
+            }
+          },
+          {
+            "stepNumber": 4,
+            "title": {
+              "en": "Send a Tailored German Application Pack",
+              "ur": "مکمل اور معیاری درخواست بھیجیں"
+            },
+            "detail": {
+              "en": "Include: German CV (Lebenslauf), 1-page Anschreiben mentioning both the degree & company, attested school transcripts + grades, language certificate, and HZB/VPD proof.",
+              "ur": "درخواست میں جرمن سی وی، کمپنی و ڈگری کے مطابق کور لیٹر (Anschreiben)، تصدیق شدہ مارک شیٹس، زبان سرٹیفکیٹ اور HZB/VPD شامل کریں۔"
+            }
+          },
+          {
+            "stepNumber": 5,
+            "title": {
+              "en": "Prepare for Online Tests & Interviews",
+              "ur": "آن لائن ٹیسٹ اور انٹرویو کی تیاری کریں"
+            },
+            "detail": {
+              "en": "German employers often include short logic/math/language online assessments followed by a video interview (Vorstellungsgespräch) asking why you want both theory and practice.",
+              "ur": "اکثر کمپنیاں مختصر آن لائن ٹیسٹ کے بعد ویڈیو انٹرویو لیتی ہیں جس میں آپ کی پڑھائی، عملی دلچسپی اور جرمنی میں قیام کے منصوبے پوچھے جاتے ہیں۔"
+            }
+          },
+          {
+            "stepNumber": 6,
+            "title": {
+              "en": "Sign the Dual Study Contract & Confirm Uni Seat",
+              "ur": "معاہدہ سائن کریں اور یونیورسٹی سیٹ کنفرم کریں"
+            },
+            "detail": {
+              "en": "Verify monthly salary, tuition coverage (many companies cover semester/private fees!), start date, and working hours — then obtain the official university enrollment letter.",
+              "ur": "ماہانہ تنخواہ، یونیورسٹی فیس کی کوریج (کئی کمپنیاں خود فیس ادا کرتی ہیں!)، شروع ہونے کی تاریخ اور اوقاتِ کار چیک کر کے معاہدہ اور یونیورسٹی کنفرمیشن لیں۔"
+            }
+          }
+        ],
+        "portals": [
+          {
+            "name": "Wegweiser Duales Studium",
+            "url": "https://www.wegweiser-duales-studium.de",
+            "description": {
+              "en": "Germany's top directory for dual study programs & companies",
+              "ur": "ڈول اسٹوڈیم پروگرامز اور کمپنیوں کی سب سے بڑی ڈائریکٹری"
+            }
+          },
+          {
+            "name": "DHBW (Baden-Württemberg)",
+            "url": "https://www.dhbw.de/english",
+            "description": {
+              "en": "Germany's largest dual university with 9,000+ partner companies",
+              "ur": "9,000+ پارٹنر کمپنیوں کے ساتھ جرمنی کی سب سے بڑی ڈول یونیورسٹی"
+            }
+          },
+          {
+            "name": "Hochschulkompass",
+            "url": "https://www.hochschulkompass.de/en/study-in-germany.html",
+            "description": {
+              "en": "Official HRK database — filter by 'Dual study program'",
+              "ur": "سرکاری یونیورسٹی پورٹل — Dual study فلٹر استعمال کریں"
+            }
+          },
+          {
+            "name": "Ausbildung.de (Dual Study)",
+            "url": "https://www.ausbildung.de/duales-studium/",
+            "description": {
+              "en": "Search open paid Duales Studium vacancies across Germany",
+              "ur": "جرمنی بھر میں ڈول اسٹوڈیم کی خالی نشستیں تلاش کریں"
+            }
+          },
+          {
+            "name": "Make it in Germany",
+            "url": "https://www.make-it-in-germany.com/en/",
+            "description": {
+              "en": "Official German government guide for international students",
+              "ur": "جرمن حکومت کی سرکاری معلوماتی ویب سائٹ"
+            }
+          }
+        ],
+        "requiredDocs": [
+          {
+            "en": "German Tabular CV (Lebenslauf) with clear academic timeline",
+            "ur": "جرمن سی وی (Lebenslauf) تعلیمی تاریخوں کے ساتھ"
+          },
+          {
+            "en": "Tailored Cover Letter (Anschreiben) for the company + degree",
+            "ur": "کمپنی اور ڈگری کے مطابق کور لیٹر (Anschreiben)"
+          },
+          {
+            "en": "Matric, Inter & University Transcripts + German Translations",
+            "ur": "میٹرک، انٹر اور یونیورسٹی اسناد مع جرمن ترجمہ"
+          },
+          {
+            "en": "HZB Eligibility Proof (Anabin printout or uni-assist VPD)",
+            "ur": "یونیورسٹی اہلیت کا ثبوت (Anabin یا uni-assist VPD)"
+          },
+          {
+            "en": "German B2/C1 Certificate (or IELTS for English tracks)",
+            "ur": "جرمن B2/C1 یا انگریزی پروگرام کے لیے IELTS سرٹیفکیٹ"
+          }
+        ],
+        "warning": {
+          "en": "Safety Tip: Genuine Duales Studium employers never charge placement fees to issue a contract. Note that private dual universities may have monthly tuition (often paid by your employer — always confirm in writing before signing).",
+          "ur": "اہم احتیاط: اصلی کمپنیاں کبھی معاہدہ دینے کی فیس نہیں لیتیں۔ پرائیویٹ ڈول یونیورسٹی کی فیس کے بارے میں دستخط سے پہلے تحریری تصدیق ضرور لیں کہ کمپنی ادا کرے گی۔"
+        },
+        "sampleOutreachDe": "Betreff: Bewerbung um ein Duales Studium im Bereich [Studiengang] ab [Monat/Jahr]\n\nSehr geehrte Damen und Herren,\n\nmit großem Interesse bewerbe ich mich um einen Studienplatz für das duale Studium [Studiengang] in Ihrem Unternehmen. Ich verfüge über die Hochschulzugangsberechtigung [Abschluss/VPD] sowie Deutschkenntnisse auf dem Niveau [B2/C1]. Die Verbindung von Theorie und Praxis motiviert mich sehr.\n\nMeine vollständigen Unterlagen finden Sie im Anhang. Über ein Online-Gespräch freue ich mich sehr.\n\nMit freundlichen Grüßen\n[Ihr Name]"
+      }
+    },
+    {
+      "id": "ausbildung",
+      "code": "§ 16a",
+      "title": {
+        "en": "Ausbildung (Vocational Training)",
+        "ur": "آؤسبلڈنگ (پیشہ ورانہ تربیت)"
+      },
+      "subtitle": {
+        "en": "Paid 2–3 year dual apprenticeship",
+        "ur": "2 تا 3 سالہ تنخواہ دار ٹریننگ"
+      },
+      "overview": {
+        "en": "Earn a monthly training stipend (€900–€1,400 gross/month) while combining practical work at a German company with vocational school in fields like Healthcare/Nursing, IT, Mechatronics, Hospitality, or Logistics.",
+        "ur": "جرمنی میں کام سیکھتے ہوئے ماہانہ 900 تا 1,400 یورو وظیفہ حاصل کریں۔ نرسنگ، آئی ٹی، مکینیکل، ہوٹل مینجمنٹ اور لاجسٹکس کے شعبوں میں بہترین مواقع موجود ہیں۔"
+      },
+      "processingTime": {
+        "en": "6 – 14 weeks",
+        "ur": "6 تا 14 ہفتے"
+      },
+      "financialRequirement": {
+        "en": "Contract €903+/mo (or Blocked diff.)",
+        "ur": "معاہدہ 903+ یورو ماہانہ یا فرق کی بلاکنگ"
+      },
+      "languageRequirement": {
+        "en": "German B1 (B2 for Nursing/Care)",
+        "ur": "جرمن B1 (نرسنگ کے لیے B2)"
+      },
+      "visaFeeEur": 75,
+      "blockedAccountRequiredEur": 0,
+      "eligibilityPoints": [
+        {
+          "en": "Signed Ausbildungsvertrag (training contract) with a German employer",
+          "ur": "جرمن کمپنی کے ساتھ دستخط شدہ آؤسبلڈنگ معاہدہ"
+        },
+        {
+          "en": "German language certificate at B1 level minimum (B2 strongly advised for Pflege)",
+          "ur": "کم از کم جرمن B1 سرٹیفکیٹ (نرسنگ کے لیے B2)"
+        },
+        {
+          "en": "High school diploma (Matric/Intermediate) equivalent recognized in Germany",
+          "ur": "میٹرک یا انٹرمیڈیٹ کے مساوی سند"
+        },
+        {
+          "en": "Approval from the Federal Employment Agency (ZAV / Bundesagentur für Arbeit)",
+          "ur": "فیڈرل ایمپلائمنٹ ایجنسی کی منظوری"
+        }
+      ],
+      "stages": [
+        {
+          "key": "learn_german",
+          "stepNumber": 1,
+          "title": {
+            "en": "Learn German to B1 / B2",
+            "ur": "جرمن زبان B1 یا B2 تک سیکھیں"
+          },
+          "summary": {
+            "en": "Pass Goethe, ÖSD, or Telc exam — B2 unlocks nursing and top IT apprenticeships.",
+            "ur": "گوئتھے، او ایس ڈی یا ٹیلک امتحان پاس کریں۔"
+          },
+          "durationEstimate": {
+            "en": "6 – 12 months",
+            "ur": "6 تا 12 ماہ"
+          }
+        },
+        {
+          "key": "apply_employers",
+          "stepNumber": 2,
+          "title": {
+            "en": "Apply with German CV & Cover Letter",
+            "ur": "جرمن سی وی اور کور لیٹر کے ساتھ اپلائی کریں"
+          },
+          "summary": {
+            "en": "Submit applications on Ausbildung.de, Azubiyo, and Bundesagentur portals 6–9 months before intake.",
+            "ur": "آؤسبلڈنگ پورٹلز پر 6 سے 9 ماہ پہلے درخواستیں جمع کروائیں۔"
+          },
+          "durationEstimate": {
+            "en": "2 – 4 months",
+            "ur": "2 تا 4 ماہ"
+          }
+        },
+        {
+          "key": "contract_approval",
+          "stepNumber": 3,
+          "title": {
+            "en": "Receive Signed Contract & Training Plan",
+            "ur": "دستخط شدہ معاہدہ اور ٹریننگ پلان حاصل کریں"
+          },
+          "summary": {
+            "en": "Employer registers the contract with IHK/HWK and sends you the official Ausbildungsvertrag.",
+            "ur": "آجر آئی ایچ کے/ایچ ڈبلیو کے سے معاہدہ رجسٹر کروا کر بھیجے گا۔"
+          },
+          "durationEstimate": {
+            "en": "3 – 6 weeks",
+            "ur": "3 تا 6 ہفتے"
+          }
+        },
+        {
+          "key": "embassy_interview",
+          "stepNumber": 4,
+          "title": {
+            "en": "Submit Visa File & Biometrics",
+            "ur": "ویزا فائل اور بائیومیٹرکس جمع کروائیں"
+          },
+          "summary": {
+            "en": "Ensure your stipend covers €903+/month (gross/net per embassy guide); otherwise block the shortfall.",
+            "ur": "تصدیق کریں کہ تنخواہ کم از کم معیار پر پوری اترتی ہے۔"
+          },
+          "durationEstimate": {
+            "en": "6 – 14 weeks",
+            "ur": "6 تا 14 ہفتے"
+          }
+        }
+      ],
+      "checklist": [
+        {
+          "key": "passport",
+          "title": {
+            "en": "Valid Passport",
+            "ur": "درست پاسپورٹ"
+          },
+          "description": {
+            "en": "Minimum 12 months validity remaining.",
+            "ur": "کم از کم 12 ماہ کی میعاد۔"
+          },
+          "tip": {
+            "en": "Check all blank pages before appointment.",
+            "ur": "خالی صفحات چیک کریں۔"
+          },
+          "required": true
+        },
+        {
+          "key": "ausbildung_contract",
+          "title": {
+            "en": "Signed Training Contract",
+            "ur": "دستخط شدہ تربیتی معاہدہ"
+          },
+          "description": {
+            "en": "Original or digitally signed Ausbildungsvertrag with Ausbildung plan.",
+            "ur": "اصل معاہدہ اور تربیتی شیڈول۔"
+          },
+          "tip": {
+            "en": "Verify start date and monthly salary are printed clearly.",
+            "ur": "آغاز کی تاریخ اور ماہانہ تنخواہ چیک کریں۔"
+          },
+          "required": true
+        },
+        {
+          "key": "german_b1_b2",
+          "title": {
+            "en": "German Certificate (B1 / B2)",
+            "ur": "جرمن زبان کا سرٹیفکیٹ (B1/B2)"
+          },
+          "description": {
+            "en": "Goethe, Telc, or ÖSD certificate with all modules passed.",
+            "ur": "گوئتھے، ٹیلک یا او ایس ڈی کے تمام ماڈیولز پاس۔"
+          },
+          "tip": {
+            "en": "Keep verification code ready for embassy check.",
+            "ur": "تصدیقی کوڈ محفوظ رکھیں۔"
+          },
+          "required": true
+        },
+        {
+          "key": "school_certificates",
+          "title": {
+            "en": "High School Diplomas & Translations",
+            "ur": "تعلیمی اسناد اور جرمن ترجمہ"
+          },
+          "description": {
+            "en": "Matric / Intermediate certificates attested and translated to German.",
+            "ur": "میٹرک/انٹر کی اسناد اور مصدقہ جرمن ترجمہ۔"
+          },
+          "tip": {
+            "en": "Use a sworn/embassy-accepted translator.",
+            "ur": "مستند مترجم سے ترجمہ کروائیں۔"
+          },
+          "required": true
+        },
+        {
+          "key": "accommodation_proof",
+          "title": {
+            "en": "Accommodation / Employer Letter",
+            "ur": "رہائش کا ثبوت یا آجر کا خط"
+          },
+          "description": {
+            "en": "Address confirmation or confirmation of company-provided housing.",
+            "ur": "عارضی یا مستقل رہائش کا ثبوت۔"
+          },
+          "tip": {
+            "en": "Required to assess living costs.",
+            "ur": "رہائشی اخراجات کے تعین کے لیے ضروری ہے۔"
+          },
+          "required": true
+        }
+      ],
+      "faqs": [
+        {
+          "question": {
+            "en": "Is there an age limit for Ausbildung?",
+            "ur": "کیا آؤسبلڈنگ کے لیے عمر کی کوئی حد ہے؟"
+          },
+          "answer": {
+            "en": "There is no official legal age limit, though most applicants are between 18 and 35 years old. Strong German skills matter most.",
+            "ur": "قانونی طور پر کوئی مقررہ حد نہیں، تاہم زیادہ تر امیدوار 18 تا 35 سال کے درمیان ہوتے ہیں۔ مضبوط جرمن زبان سب سے اہم ہے۔"
+          }
+        },
+        {
+          "question": {
+            "en": "Do I need to pay an agent to get a contract?",
+            "ur": "کیا معاہدہ حاصل کرنے کے لیے ایجنٹ کو پیسے دینا ضروری ہیں؟"
+          },
+          "answer": {
+            "en": "No. Genuine German employers never sell training contracts. You can apply directly for free through official portals like Ausbildung.de and Bundesagentur für Arbeit.",
+            "ur": "نہیں! اصل جرمن کمپنیاں کبھی معاہدہ فروخت نہیں کرتیں۔ آپ Ausbildung.de اور فیڈرل ایمپلائمنٹ ایجنسی جیسے سرکاری پورٹلز پر مفت براہ راست اپلائی کر سکتے ہیں۔"
+          }
+        },
+        {
+          "question": {
+            "en": "When should I start applying for Ausbildung?",
+            "ur": "آؤسبلڈنگ کے لیے کب اپلائی کرنا چاہیے؟"
+          },
+          "answer": {
+            "en": "Most programs start in August/September (some in February/March). Start applying 6 to 12 months before the start date so employers have time for interviews and visa approval.",
+            "ur": "زیادہ تر پروگرام اگست یا ستمبر (اور کچھ فروری/مارچ) میں شروع ہوتے ہیں۔ آغاز سے 6 تا 12 ماہ پہلے اپلائی شروع کریں تاکہ انٹرویو اور ویزا کے لیے پورا وقت مل سکے۔"
+          }
+        }
+      ],
+      "contractGuide": {
+        "headline": {
+          "en": "How to Get a German Ausbildung Contract (Ausbildungsvertrag)",
+          "ur": "جرمن آجر سے آؤسبلڈنگ معاہدہ حاصل کرنے کا مکمل طریقہ"
+        },
+        "intro": {
+          "en": "You do not need a middleman to find an employer. German companies actively hire international trainees directly in shortage fields—follow these 6 practical steps.",
+          "ur": "معاہدہ حاصل کرنے کے لیے کسی ایجنٹ کی ضرورت نہیں۔ جرمن کمپنیاں نرسنگ، آئی ٹی، مکینیکل اور ہوٹلنگ جیسے شعبوں میں براہ راست ٹرینی بھرتی کرتی ہیں۔ ان 6 عملی مراحل پر عمل کریں۔"
+        },
+        "steps": [
+          {
+            "stepNumber": 1,
+            "title": {
+              "en": "Choose a High-Demand Field",
+              "ur": "زیادہ مانگ والا شعبہ منتخب کریں"
+            },
+            "detail": {
+              "en": "Focus on shortage trades where companies sponsor non-EU applicants: Nursing/Care (Pflegefachmann/-frau), IT (Fachinformatiker), Mechatronics, Electronics, Hospitality (Hotelfachmann), Gastronomy, and Logistics.",
+              "ur": "ان شعبوں پر توجہ دیں جہاں غیر ملکی امیدواروں کو جلدی چانس ملتا ہے: نرسنگ/کیئر، آئی ٹی، میکاٹرانکس، الیکٹرانکس، ہوٹل مینجمنٹ، کوکنگ اور لاجسٹکس۔"
+            }
+          },
+          {
+            "stepNumber": 2,
+            "title": {
+              "en": "Reach German B1 (B2 for Nursing)",
+              "ur": "جرمن زبان B1 یا B2 مکمل کریں"
+            },
+            "detail": {
+              "en": "Most employers skip applicants without proof of German. Pass Goethe, Telc, or ÖSD B1 (B2 for Healthcare/Care) and highlight your exam date if still studying.",
+              "ur": "زیادہ تر کمپنیاں زبان کے ثبوت کے بغیر درخواست مسترد کر دیتی ہیں۔ گوئتھے، ٹیلک یا او ایس ڈی B1 (نرسنگ کے لیے B2) پاس کریں۔"
+            }
+          },
+          {
+            "stepNumber": 3,
+            "title": {
+              "en": "Build a German-Format Application Pack",
+              "ur": "جرمن انداز میں درخواست پیکج تیار کریں"
+            },
+            "detail": {
+              "en": "Combine 3 items in one neat PDF (max 5 MB): (a) Tabular German CV (Lebenslauf) with a professional photo, (b) tailored German Motivation Letter (Anschreiben) naming the exact company, and (c) attested Matric/Inter + German translations + B1/B2 certificate.",
+              "ur": "ایک صاف پی ڈی ایف (زیادہ سے زیادہ 5 ایم بی) میں 3 چیزیں رکھیں: (1) جرمن سی وی (Lebenslauf) مع پروفیشنل تصویر، (2) کمپنی کے نام مخصوص کور لیٹر (Anschreiben)، (3) میٹرک/انٹر کی اسناد، جرمن ترجمہ اور B1/B2 سرٹیفکیٹ۔"
+            }
+          },
+          {
+            "stepNumber": 4,
+            "title": {
+              "en": "Apply Directly on Official Free Portals",
+              "ur": "سرکاری اور مفت پورٹلز پر براہ راست اپلائی کریں"
+            },
+            "detail": {
+              "en": "Search for 'Ausbildungsplatz 2026/2027' on Ausbildung.de, Bundesagentur für Arbeit, and IHK Lehrstellenbörse. Send 30–50 targeted, customized applications 6–12 months before the August/September intake.",
+              "ur": "نیچے دیے گئے سرکاری پورٹلز پر تلاش کریں اور ہر کمپنی کے لیے الگ کور لیٹر بنا کر 30 سے 50 معیاری درخواستیں 6 تا 12 ماہ پہلے بھیجیں۔"
+            }
+          },
+          {
+            "stepNumber": 5,
+            "title": {
+              "en": "Pass the Video Interview (Vorstellungsgespräch)",
+              "ur": "آن لائن ویڈیو انٹرویو کی تیاری کریں"
+            },
+            "detail": {
+              "en": "Practice answering in German: why this profession, why their specific company, your school background, and your readiness to move to Germany. Keep answers polite, clear, and punctual.",
+              "ur": "جرمن زبان میں ان سوالوں کی مشق کریں: آپ نے یہ شعبہ کیوں چنا؟ یہی کمپنی کیوں؟ آپ کی تعلیم اور جرمنی منتقل ہونے کی تیاری۔ وقت کی پابندی لازمی ہے۔"
+            }
+          },
+          {
+            "stepNumber": 6,
+            "title": {
+              "en": "Verify & Sign the Official Ausbildungsvertrag",
+              "ur": "سرکاری معاہدے کی جانچ کر کے دستخط کریں"
+            },
+            "detail": {
+              "en": "Before signing, verify: company name & address, start/end dates, training plan (Ausbildungsrahmenplan), IHK/HWK chamber registration, and monthly stipend (€903+/mo helps avoid needing a blocked account). Wait for the signed PDF/original for your embassy file.",
+              "ur": "دستخط سے پہلے چیک کریں: کمپنی کا نام و پتہ، شروع/اختتام کی تاریخ، ٹریننگ پلان، IHK/HWK رجسٹریشن اور ماہانہ وظیفہ (کم از کم 903+ یورو)۔ ایمبیسی فائل کے لیے دستخط شدہ کاپی/اصل لیں۔"
+            }
+          }
+        ],
+        "portals": [
+          {
+            "name": "Ausbildung.de",
+            "url": "https://www.ausbildung.de",
+            "description": {
+              "en": "Largest German portal for apprenticeships across all fields",
+              "ur": "جرمنی کا سب سے بڑا آؤسبلڈنگ پورٹل"
+            }
+          },
+          {
+            "name": "Bundesagentur für Arbeit",
+            "url": "https://www.arbeitsagentur.de/jobsuche",
+            "description": {
+              "en": "Official German Federal Employment Agency job board",
+              "ur": "جرمن حکومت کا سرکاری جاب اور ٹریننگ پورٹل"
+            }
+          },
+          {
+            "name": "IHK Lehrstellenbörse",
+            "url": "https://www.ihk-lehrstellenboerse.de",
+            "description": {
+              "en": "Verified contracts registered with Chambers of Commerce",
+              "ur": "آئی ایچ کے چیمبر سے تصدیق شدہ کمپنیوں کی فہرست"
+            }
+          },
+          {
+            "name": "Azubiyo",
+            "url": "https://www.azubiyo.de",
+            "description": {
+              "en": "Smart matching between your interests and open spots",
+              "ur": "آپ کی صلاحیتوں کے مطابق ٹریننگ تلاش کرنے کا پورٹل"
+            }
+          },
+          {
+            "name": "Make it in Germany",
+            "url": "https://www.make-it-in-germany.com/en/study-vocational-training/training-in-germany",
+            "description": {
+              "en": "Official government guide for international trainees",
+              "ur": "غیر ملکی امیدواروں کے لیے جرمن حکومت کی سرکاری گائیڈ"
+            }
+          }
+        ],
+        "requiredDocs": [
+          {
+            "en": "German Tabular CV (Lebenslauf) — reverse chronological",
+            "ur": "جرمن سی وی (Lebenslauf) — تازہ ترین تعلیم پہلے"
+          },
+          {
+            "en": "Tailored Cover Letter (Anschreiben) — 1 page in German",
+            "ur": "کمپنی کے مطابق جرمن کور لیٹر (Anschreiben) — 1 صفحہ"
+          },
+          {
+            "en": "B1 / B2 German Certificate (Goethe, Telc, or ÖSD)",
+            "ur": "جرمن B1/B2 سرٹیفکیٹ (گوئتھے، ٹیلک یا او ایس ڈی)"
+          },
+          {
+            "en": "School Certificates (Matric/Inter) + Sworn German Translation",
+            "ur": "میٹرک/انٹر کی اسناد اور مصدقہ جرمن ترجمہ"
+          },
+          {
+            "en": "Passport copy & optional internship / experience letters",
+            "ur": "پاسپورٹ کاپی اور انٹرن شپ/تجربے کے سرٹیفکیٹ (اگر ہوں)"
+          }
+        ],
+        "warning": {
+          "en": "Safety Tip: Real German employers never charge money for an Ausbildungsvertrag. Avoid paying agents for 'guaranteed contracts' — always verify the company address, official email domain, and IHK/HWK registration.",
+          "ur": "اہم احتیاط: اصلی جرمن کمپنیاں کبھی معاہدہ دینے کے پیسے نہیں لیتیں۔ جعلی ایجنٹوں کو 'گارنٹیڈ کانٹریکٹ' کے پیسے دینے سے بچیں اور کمپنی کی ویب سائٹ و IHK/HWK رجسٹریشن خود چیک کریں۔"
+        },
+        "sampleOutreachDe": "Betreff: Bewerbung um einen Ausbildungsplatz als [Beruf] ab [Monat/Jahr]\n\nSehr geehrte Damen und Herren,\n\nmit großem Interesse habe ich Ihre Stellenausschreibung gesehen. Ich bringe den Schulabschluss [Abschluss], gute Deutschkenntnisse auf dem Niveau [B1/B2] sowie hohe Motivation mit. Meine vollständigen Bewerbungsunterlagen finden Sie im Anhang.\n\nÜber ein Online-Vorstellungsgespräch freue ich mich sehr.\n\nMit freundlichen Grüßen\n[Ihr Name]"
+      }
+    },
+    {
+      "id": "language_course",
+      "code": "§ 16f",
+      "title": {
+        "en": "Language Course Visa",
+        "ur": "لینگویج کورس ویزا"
+      },
+      "subtitle": {
+        "en": "Intensive German study (3–12 months)",
+        "ur": "مکمل جرمن زبان کا کورس (3 تا 12 ماہ)"
+      },
+      "overview": {
+        "en": "Move to Germany to attend an intensive daily German language course (minimum 18 hours/week) to prepare for university admission, Ausbildung, or professional certification.",
+        "ur": "جرمنی میں ہفتہ وار کم از کم 18 گھنٹے کے انٹینسو جرمن لینگویج کورس کے لیے قیام کریں۔ یہ کورس یونیورسٹی، آؤسبلڈنگ یا پیشہ ورانہ لائسنس کی تیاری کے لیے بہترین ہے۔"
+      },
+      "processingTime": {
+        "en": "6 – 12 weeks",
+        "ur": "6 تا 12 ہفتے"
+      },
+      "financialRequirement": {
+        "en": "€1,091 / mo (€13,092 / yr)",
+        "ur": "1,091 یورو ماہانہ (13,092 سالانہ)"
+      },
+      "languageRequirement": {
+        "en": "Basic A1 recommended",
+        "ur": "بنیادی A1 تجویز کردہ"
+      },
+      "visaFeeEur": 75,
+      "blockedAccountRequiredEur": 13092,
+      "eligibilityPoints": [
+        {
+          "en": "Confirmed enrollment at an accredited language school (18+ hrs/week)",
+          "ur": "منظور شدہ لینگویج اسکول میں داخلے کی تصدیق (18+ گھنٹے/ہفتہ)"
+        },
+        {
+          "en": "Higher blocked account threshold (€1,091/month for 2025/2026 §16f)",
+          "ur": "1,091 یورو ماہانہ کے حساب سے بلاکڈ اکاؤنٹ"
+        },
+        {
+          "en": "Clear motivation explaining why you need to study German in Germany",
+          "ur": "جرمنی میں کورس کرنے کی واضح وجہ"
+        },
+        {
+          "en": "Comprehensive health & travel insurance for course duration",
+          "ur": "کورس کی مدت کے لیے ہیلتھ اور ٹریول انشورنس"
+        }
+      ],
+      "stages": [
+        {
+          "key": "choose_school",
+          "stepNumber": 1,
+          "title": {
+            "en": "Select Accredited Intensive School",
+            "ur": "منظور شدہ لینگویج اسکول منتخب کریں"
+          },
+          "summary": {
+            "en": "Pick a school offering at least 18 classroom hours weekly (non-online).",
+            "ur": "ایسا اسکول چنیں جو ہفتے میں 18 گھنٹے فزیکل کلاسز دے۔"
+          },
+          "durationEstimate": {
+            "en": "1 – 2 weeks",
+            "ur": "1 تا 2 ہفتے"
+          }
+        },
+        {
+          "key": "pay_tuition",
+          "stepNumber": 2,
+          "title": {
+            "en": "Register & Pay Course Tuition",
+            "ur": "داخلہ کروائیں اور کورس فیس ادا کریں"
+          },
+          "summary": {
+            "en": "Request an official confirmation letter specifying dates, level, and paid amount.",
+            "ur": "ادارہ سے تاریخ، لیول اور فیس رسید کا باضابطہ خط لیں۔"
+          },
+          "durationEstimate": {
+            "en": "1 – 2 weeks",
+            "ur": "1 تا 2 ہفتے"
+          }
+        },
+        {
+          "key": "financial_proof",
+          "stepNumber": 3,
+          "title": {
+            "en": "Arrange Blocked Account (+10% Buffer)",
+            "ur": "بلاکڈ اکاؤنٹ کا بندوبست کریں"
+          },
+          "summary": {
+            "en": "Prepare €1,091/month for your full course duration (e.g., €6,546 for 6 months).",
+            "ur": "مکمل کورس کے مہینوں کے مطابق رقم بلاک کروائیں۔"
+          },
+          "durationEstimate": {
+            "en": "1 – 2 weeks",
+            "ur": "1 تا 2 ہفتے"
+          }
+        },
+        {
+          "key": "embassy_apply",
+          "stepNumber": 4,
+          "title": {
+            "en": "Embassy Appointment & Interview",
+            "ur": "سفارتخانہ اپوائنٹمنٹ اور انٹرویو"
+          },
+          "summary": {
+            "en": "Explain clearly how this course connects to your long-term education or career.",
+            "ur": "انٹرویو میں واضح بتائیں کہ کورس کے بعد آپ کا کیا منصوبہ ہے۔"
+          },
+          "durationEstimate": {
+            "en": "6 – 12 weeks",
+            "ur": "6 تا 12 ہفتے"
+          }
+        }
+      ],
+      "checklist": [
+        {
+          "key": "passport",
+          "title": {
+            "en": "Valid Passport",
+            "ur": "درست پاسپورٹ"
+          },
+          "description": {
+            "en": "Valid for at least 3 months beyond course end.",
+            "ur": "کورس ختم ہونے کے بعد کم از کم 3 ماہ کی میعاد۔"
+          },
+          "tip": {
+            "en": "Carry copies of the bio page and any prior Schengen visas.",
+            "ur": "پچھلے شینگن ویزوں کی کاپیاں بھی رکھیں۔"
+          },
+          "required": true
+        },
+        {
+          "key": "school_confirmation",
+          "title": {
+            "en": "Language School Registration & Receipt",
+            "ur": "لینگویج اسکول داخلہ اور فیس رسید"
+          },
+          "description": {
+            "en": "States minimum 18 hours/week, course start/end, and level.",
+            "ur": "ہفتے میں کم از کم 18 گھنٹے اور کورس کی تاریخیں درج ہوں۔"
+          },
+          "tip": {
+            "en": "Evening/weekend-only courses are not eligible.",
+            "ur": "شام یا ویک اینڈ کورسز قبول نہیں ہوتے۔"
+          },
+          "required": true
+        },
+        {
+          "key": "blocked_account_16f",
+          "title": {
+            "en": "Blocked Account (€1,091/mo)",
+            "ur": "بلاکڈ اکاؤنٹ (1,091 یورو/ماہ)"
+          },
+          "description": {
+            "en": "Proof of financial coverage for the entire stay.",
+            "ur": "پورے قیام کے اخراجات کا ثبوت۔"
+          },
+          "tip": {
+            "en": "Note that §16f requires roughly 10% more than §16b.",
+            "ur": "اس ویزا کی ماہانہ رقم اسٹوڈنٹ ویزا سے زیادہ ہے۔"
+          },
+          "required": true
+        },
+        {
+          "key": "sop_study_plan",
+          "title": {
+            "en": "Detailed Motivation Letter",
+            "ur": "تفصیلی موٹیویشن لیٹر"
+          },
+          "description": {
+            "en": "Why intensive German in Germany rather than locally.",
+            "ur": "مقامی کورس کے بجائے جرمنی میں کورس کی ضرورت واضح کریں۔"
+          },
+          "tip": {
+            "en": "Attach any conditional university letters if applicable.",
+            "ur": "یونیورسٹی کی مشروط آفر ہو تو ضرور منسلک کریں۔"
+          },
+          "required": true
+        }
+      ],
+      "faqs": [
+        {
+          "question": {
+            "en": "Can I work while on a Language Course Visa?",
+            "ur": "کیا لینگویج کورس ویزا پر کام کی اجازت ہوتی ہے؟"
+          },
+          "answer": {
+            "en": "Under the updated Skilled Immigration Act, pure language course visa holders may work up to 20 hours per week!",
+            "ur": "نئے قانون کے تحت اب لینگویج کورس ویزا ہولڈرز ہفتے میں 20 گھنٹے تک کام کر سکتے ہیں۔"
+          }
+        }
+      ],
+      "contractGuide": null
+    },
+    {
+      "id": "opportunity_card",
+      "code": "§ 20a",
+      "title": {
+        "en": "Opportunity Card (Chancenkarte)",
+        "ur": "اپورچونیٹی کارڈ (چانسن کارٹے)"
+      },
+      "subtitle": {
+        "en": "1-year points-based job seeker visa",
+        "ur": "1 سالہ پوائنٹس پر مبنی جاب سیکر ویزا"
+      },
+      "overview": {
+        "en": "Come to Germany for up to 12 months without a prior job offer to find qualified employment. Work up to 20 hours/week part-time or do 2-week trial jobs while interviewing directly with German employers.",
+        "ur": "بغیر کسی جاب آفر کے 12 ماہ کے لیے جرمنی آئیں اور ملازمت تلاش کریں۔ اس دوران ہفتے میں 20 گھنٹے پارٹ ٹائم کام اور 2 ہفتے کی ٹرائل جاب کرنے کی بھی اجازت ہے۔"
+      },
+      "processingTime": {
+        "en": "4 – 10 weeks",
+        "ur": "4 تا 10 ہفتے"
+      },
+      "financialRequirement": {
+        "en": "€13,092 / yr (€1,091/mo)",
+        "ur": "13,092 یورو سالانہ (1,091 ماہانہ)"
+      },
+      "languageRequirement": {
+        "en": "German A1 OR English B2",
+        "ur": "جرمن A1 یا انگریزی B2"
+      },
+      "visaFeeEur": 75,
+      "blockedAccountRequiredEur": 13092,
+      "eligibilityPoints": [
+        {
+          "en": "Minimum 2-year vocational degree or university degree recognized in home country",
+          "ur": "کم از کم 2 سالہ ڈپلومہ یا یونیورسٹی ڈگری"
+        },
+        {
+          "en": "German A1 OR English B2 (mandatory basic gate)",
+          "ur": "جرمن A1 یا انگریزی B2 (لازمی شرط)"
+        },
+        {
+          "en": "Score at least 6 points (or hold full German equivalency / Fachkraft status)",
+          "ur": "کم از کم 6 پوائنٹس یا جرمنی میں مکمل مساوی ڈگری"
+        },
+        {
+          "en": "Blocked account of €1,091/month (€13,092/year) or part-time job contract",
+          "ur": "13,092 یورو بلاکڈ اکاؤنٹ یا پارٹ ٹائم معاہدہ"
+        }
+      ],
+      "stages": [
+        {
+          "key": "check_anabin_zab",
+          "stepNumber": 1,
+          "title": {
+            "en": "Check Degree on Anabin / ZAB",
+            "ur": "اینابِن یا زیڈ اے بی پر ڈگری چیک کریں"
+          },
+          "summary": {
+            "en": "Confirm your university is H+ and degree is comparable — full recognition bypasses the 6-point test!",
+            "ur": "تصدیق کریں کہ یونیورسٹی H+ ہے اور ڈگری مساوی ہے یا نہیں۔"
+          },
+          "durationEstimate": {
+            "en": "2 – 6 weeks",
+            "ur": "2 تا 6 ہفتے"
+          }
+        },
+        {
+          "key": "calculate_points",
+          "stepNumber": 2,
+          "title": {
+            "en": "Verify 6+ Points via Calculator",
+            "ur": "کیلکولیٹر سے 6+ پوائنٹس کی تصدیق کریں"
+          },
+          "summary": {
+            "en": "Gather evidence for every claimed point: age, experience, language, prior Germany stay, spouse.",
+            "ur": "ہر پوائنٹ کے ثبوت (تجربہ، زبان، عمر) جمع کریں۔"
+          },
+          "durationEstimate": {
+            "en": "1 week",
+            "ur": "1 ہفتہ"
+          }
+        },
+        {
+          "key": "secure_finances",
+          "stepNumber": 3,
+          "title": {
+            "en": "Open €13,092 Blocked Account",
+            "ur": "13,092 یورو کا بلاکڈ اکاؤنٹ کھلوائیں"
+          },
+          "summary": {
+            "en": "Deposit €1,091 × 12 months (or bring a formal obligation letter Verpflichtungserklärung).",
+            "ur": "1,091 یورو ماہانہ کے حساب سے 12 ماہ کی رقم بلاک کریں۔"
+          },
+          "durationEstimate": {
+            "en": "1 – 2 weeks",
+            "ur": "1 تا 2 ہفتے"
+          }
+        },
+        {
+          "key": "apply_portal",
+          "stepNumber": 4,
+          "title": {
+            "en": "Submit via Consular Services Portal",
+            "ur": "قونصلر سروسز پورٹل پر اپلائی کریں"
+          },
+          "summary": {
+            "en": "Upload PDFs online for pre-check before your biometric appointment at the embassy or VFS.",
+            "ur": "بائیومیٹرک اپوائنٹمنٹ سے قبل دستاویزات آن لائن اپ لوڈ کریں۔"
+          },
+          "durationEstimate": {
+            "en": "4 – 10 weeks",
+            "ur": "4 تا 10 ہفتے"
+          }
+        }
+      ],
+      "checklist": [
+        {
+          "key": "passport",
+          "title": {
+            "en": "Valid Passport",
+            "ur": "درست پاسپورٹ"
+          },
+          "description": {
+            "en": "Minimum 15 months validity recommended.",
+            "ur": "کم از کم 15 ماہ کی میعاد تجویز کردہ۔"
+          },
+          "tip": {
+            "en": "Include copies of bio page.",
+            "ur": "بائیو پیج کی کاپیاں شامل کریں۔"
+          },
+          "required": true
+        },
+        {
+          "key": "anabin_zab_proof",
+          "title": {
+            "en": "Anabin Printout or ZAB Statement",
+            "ur": "اینابِن پرنٹ آؤٹ یا زیڈ اے بی رپورٹ"
+          },
+          "description": {
+            "en": "Proof of degree recognition (H+ university & 'entspricht' degree).",
+            "ur": "ڈگری اور یونیورسٹی کی تسلیم شدگی کا ثبوت۔"
+          },
+          "tip": {
+            "en": "Use the Tools tab Points Calculator to verify your score.",
+            "ur": "ٹولز ٹیب میں اپنا پوائنٹ اسکور چیک کریں۔"
+          },
+          "required": true
+        },
+        {
+          "key": "language_proof_opp",
+          "title": {
+            "en": "Language Certificate (EN B2 / DE A1–B2)",
+            "ur": "زبان کا سرٹیفکیٹ (EN B2 / DE A1–B2)"
+          },
+          "description": {
+            "en": "IELTS 5.5–6.0+ (B2) or Goethe/Telc/ÖSD German certificate.",
+            "ur": "آئی ای ایل ٹی ایس یا گوئتھے/ٹیلک سرٹیفکیٹ۔"
+          },
+          "tip": {
+            "en": "Higher German (B1/B2) adds 2–3 bonus points.",
+            "ur": "اعلیٰ جرمن لیول اضافی پوائنٹس دلاتا ہے۔"
+          },
+          "required": true
+        },
+        {
+          "key": "experience_letters",
+          "title": {
+            "en": "Employment Reference Letters",
+            "ur": "ملازمت کے تجربے کے خطوط"
+          },
+          "description": {
+            "en": "Official letters proving 2–5+ years of qualified work experience.",
+            "ur": "2 سے 5 سال کے تجربے کے تصدیق شدہ خطوط۔"
+          },
+          "tip": {
+            "en": "Ensure dates, title, and duties are explicitly listed.",
+            "ur": "تاریخیں، عہدہ اور ذمہ داریاں واضح درج ہوں۔"
+          },
+          "required": true
+        },
+        {
+          "key": "blocked_account_opp",
+          "title": {
+            "en": "Blocked Account (€13,092)",
+            "ur": "بلاکڈ اکاؤنٹ (13,092 یورو)"
+          },
+          "description": {
+            "en": "Official PDF confirmation for 12 months.",
+            "ur": "12 ماہ کی سرکاری تصدیق۔"
+          },
+          "tip": {
+            "en": "A part-time German job contract can also substitute.",
+            "ur": "پارٹ ٹائم جاب معاہدہ بھی قابل قبول ہے۔"
+          },
+          "required": true
+        }
+      ],
+      "faqs": [
+        {
+          "question": {
+            "en": "Do I need 6 points if my degree is fully recognized in Germany?",
+            "ur": "اگر ڈگری مکمل تسلیم شدہ ہو تو کیا پھر بھی 6 پوائنٹس چاہئیں؟"
+          },
+          "answer": {
+            "en": "No! If your degree is fully equivalent to a German qualification (or you hold a German degree), you qualify as a Skilled Worker and skip the points calculation.",
+            "ur": "نہیں! مکمل تسلیم شدہ ڈگری رکھنے والے امیدواروں کو 6 پوائنٹس کی شرط سے استثنا حاصل ہے۔"
+          }
+        }
+      ],
+      "contractGuide": null
+    },
+    {
+      "id": "eu_blue_card",
+      "code": "§ 18g",
+      "title": {
+        "en": "EU Blue Card",
+        "ur": "ای یو بلیو کارڈ"
+      },
+      "subtitle": {
+        "en": "Fast-track skilled worker residence",
+        "ur": "ہنرمند پیشہ ور افراد کے لیے فاسٹ ٹریک ویزا"
+      },
+      "overview": {
+        "en": "Germany's premier work permit for university graduates and experienced IT specialists with a binding job offer meeting salary thresholds. Offers fast permanent residency (21 months with B1 German, or 27 months with A1) and easy family reunion.",
+        "ur": "یونیورسٹی گریجویٹس اور تجربہ کار آئی ٹی ماہرین کے لیے بہترین ورک ویزا۔ B1 جرمن کے ساتھ صرف 21 ماہ (یا A1 کے ساتھ 27 ماہ) میں مستقل رہائش (PR) حاصل کی جا سکتی ہے۔"
+      },
+      "processingTime": {
+        "en": "4 – 8 weeks",
+        "ur": "4 تا 8 ہفتے"
+      },
+      "financialRequirement": {
+        "en": "Salary €48,300+ (Shortage €43,759+)",
+        "ur": "تنخواہ 48,300+ یورو (شارٹیج: 43,759+)"
+      },
+      "languageRequirement": {
+        "en": "None required for visa (A1/B1 for PR)",
+        "ur": "ویزا کے لیے لازمی نہیں (PR کے لیے A1/B1)"
+      },
+      "visaFeeEur": 75,
+      "blockedAccountRequiredEur": 0,
+      "eligibilityPoints": [
+        {
+          "en": "Binding German employment contract for at least 6 months",
+          "ur": "کم از کم 6 ماہ کا جرمن ملازمت کا معاہدہ"
+        },
+        {
+          "en": "Gross annual salary meeting standard or shortage/IT threshold",
+          "ur": "مقررہ سالانہ تنخواہ کی حد پر پورا اترنا"
+        },
+        {
+          "en": "Recognized university degree (or 3 yrs IT experience within last 7 yrs)",
+          "ur": "تسلیم شدہ ڈگری یا آئی ٹی میں 3 سالہ تجربہ"
+        },
+        {
+          "en": "Erklärung zum Beschäftigungsverhältnis signed by employer",
+          "ur": "آجر کا پر کردہ ایمپلائمنٹ ڈیکلریشن فارم"
+        }
+      ],
+      "stages": [
+        {
+          "key": "sign_job_offer",
+          "stepNumber": 1,
+          "title": {
+            "en": "Secure Job Offer & Employer Form",
+            "ur": "جاب آفر اور ایمپلائمنٹ فارم حاصل کریں"
+          },
+          "summary": {
+            "en": "Have your employer complete 'Erklärung zum Beschäftigungsverhältnis' and attach job description.",
+            "ur": "آجر سے ملازمت کے معاہدے کے ساتھ سرکاری فارم مکمل کروائیں۔"
+          },
+          "durationEstimate": {
+            "en": "1 – 2 weeks",
+            "ur": "1 تا 2 ہفتے"
+          }
+        },
+        {
+          "key": "degree_anabin",
+          "stepNumber": 2,
+          "title": {
+            "en": "Verify Degree on Anabin / ZAB",
+            "ur": "اینابِن یا زیڈ اے بی تصدیق"
+          },
+          "summary": {
+            "en": "Print H+ university and degree match pages, or request expedited ZAB statement for Blue Card.",
+            "ur": "اینابِن کا پرنٹ نکالیں یا زیڈ اے بی سے تصدیق کروائیں۔"
+          },
+          "durationEstimate": {
+            "en": "1 – 4 weeks",
+            "ur": "1 تا 4 ہفتے"
+          }
+        },
+        {
+          "key": "visa_filing",
+          "stepNumber": 3,
+          "title": {
+            "en": "Fast-Track or Embassy Visa Filing",
+            "ur": "فاسٹ ٹریک یا سفارتخانہ درخواست"
+          },
+          "summary": {
+            "en": "Optionally ask your employer to start the §81a accelerated skilled worker procedure.",
+            "ur": "آجر کے ذریعے فاسٹ ٹریک (§81a) طریقہ کار استعمال کریں۔"
+          },
+          "durationEstimate": {
+            "en": "4 – 8 weeks",
+            "ur": "4 تا 8 ہفتے"
+          }
+        }
+      ],
+      "checklist": [
+        {
+          "key": "job_contract",
+          "title": {
+            "en": "Signed Employment Contract",
+            "ur": "دستخط شدہ جاب معاہدہ"
+          },
+          "description": {
+            "en": "States gross annual salary, hours, and start date.",
+            "ur": "سالانہ تنخواہ، اوقات کار اور تاریخ آغاز درج ہو۔"
+          },
+          "tip": {
+            "en": "Check that your salary meets the current Blue Card threshold.",
+            "ur": "تنخواہ موجودہ بلیو کارڈ حد سے کم نہ ہو۔"
+          },
+          "required": true
+        },
+        {
+          "key": "employer_declaration",
+          "title": {
+            "en": "Erklärung zum Beschäftigungsverhältnis",
+            "ur": "آجر کا ایمپلائمنٹ ڈیکلریشن فارم"
+          },
+          "description": {
+            "en": "Official Federal Employment Agency form filled by HR.",
+            "ur": "ایچ آر سے مکمل اور دستخط شدہ سرکاری فارم۔"
+          },
+          "tip": {
+            "en": "Ensure job title matches your contract exactly.",
+            "ur": "عہدہ معاہدے کے عین مطابق ہو۔"
+          },
+          "required": true
+        },
+        {
+          "key": "anabin_blue",
+          "title": {
+            "en": "University Degree & Anabin Proof",
+            "ur": "یونیورسٹی ڈگری اور اینابِن ثبوت"
+          },
+          "description": {
+            "en": "Degree + H+/entspricht printout (or IT experience letters).",
+            "ur": "ڈگری اور اینابِن تصدیق (یا آئی ٹی تجربے کے خطوط)۔"
+          },
+          "tip": {
+            "en": "ZAB applications for Blue Card are prioritized in ~2 weeks.",
+            "ur": "بلیو کارڈ کے لیے زیڈ اے بی جلد پراسیس ہوتا ہے۔"
+          },
+          "required": true
+        },
+        {
+          "key": "health_insurance_blue",
+          "title": {
+            "en": "Incoming & Public Health Insurance",
+            "ur": "ہیلتھ اور ٹریول انشورنس"
+          },
+          "description": {
+            "en": "Travel insurance until employment start date.",
+            "ur": "ملازمت شروع ہونے تک کی ٹریول انشورنس۔"
+          },
+          "tip": {
+            "en": "Register with TK, Barmer, or AOK once employed.",
+            "ur": "ملازمت شروع ہونے پر پبلک انشورنس منتخب کریں۔"
+          },
+          "required": true
+        }
+      ],
+      "faqs": [
+        {
+          "question": {
+            "en": "Does my spouse need German A1 to join me on a Blue Card?",
+            "ur": "کیا بلیو کارڈ ہولڈر کے شریک حیات کے لیے جرمن A1 ضروری ہے؟"
+          },
+          "answer": {
+            "en": "No! Spouses of EU Blue Card holders are legally exempt from the A1 German language requirement for family reunion.",
+            "ur": "نہیں! ای یو بلیو کارڈ ہولڈر کے شریک حیات کو جرمن A1 کی شرط سے قانونی استثنا حاصل ہے۔"
+          }
+        }
+      ],
+      "contractGuide": null
+    },
+    {
+      "id": "family_reunion",
+      "code": "§ 28 / § 30",
+      "title": {
+        "en": "Family Reunion Visa",
+        "ur": "فیملی ری یونین ویزا"
+      },
+      "subtitle": {
+        "en": "Join spouse or parent in Germany",
+        "ur": "جرمنی میں شریک حیات یا والدین کے ساتھ رہیں"
+      },
+      "overview": {
+        "en": "Bring your legally married spouse or minor children to live with you in Germany. Once granted, spouses receive full, unrestricted work rights immediately upon arrival.",
+        "ur": "اپنے شریک حیات یا کم عمر بچوں کو جرمنی بلائیں۔ اس ویزا پر پہنچتے ہی شریک حیات کو مکمل اور غیر مشروط کام کرنے کا حق حاصل ہوتا ہے۔"
+      },
+      "processingTime": {
+        "en": "8 – 16 weeks (longer if verification)",
+        "ur": "8 تا 16 ہفتے (تصدیق کی صورت میں زیادہ)"
+      },
+      "financialRequirement": {
+        "en": "Adequate income & living space",
+        "ur": "مناسب آمدنی اور رہائش کی گنجائش"
+      },
+      "languageRequirement": {
+        "en": "German A1 (Exemptions apply)",
+        "ur": "جرمن A1 (چند استثنا موجود)"
+      },
+      "visaFeeEur": 75,
+      "blockedAccountRequiredEur": 0,
+      "eligibilityPoints": [
+        {
+          "en": "Valid marriage certificate (translated, MOFA-attested; verification may apply)",
+          "ur": "مصدقہ نکاح نامہ اور میرج سرٹیفکیٹ"
+        },
+        {
+          "en": "Sponsor in Germany holds valid residence permit, Blue Card, or citizenship",
+          "ur": "جرمنی میں مقیم اسپانسر کے پاس درست ریزیڈنس پرمٹ یا شہریت"
+        },
+        {
+          "en": "Adequate apartment size (approx. 12 m² per adult) and income proof",
+          "ur": "مناسب رہائش اور کفالت کا مالی ثبوت"
+        },
+        {
+          "en": "German A1 certificate (exempt for Blue Card, German citizen spouse, etc.)",
+          "ur": "جرمن A1 سرٹیفکیٹ (بلیو کارڈ وغیرہ کے لیے استثنا)"
+        }
+      ],
+      "stages": [
+        {
+          "key": "prepare_civil_docs",
+          "stepNumber": 1,
+          "title": {
+            "en": "Prepare & Attest Marriage / Birth Docs",
+            "ur": "نکاح نامہ اور برتھ سرٹیفکیٹ کی تصدیق"
+          },
+          "summary": {
+            "en": "Obtain computerized NADRA MRC, Urdu Nikahnama + English/German translation, and MOFA stamps.",
+            "ur": "نادرا ایم آر سی، نکاح نامہ، ترجمہ اور موفا تصدیق مکمل کریں۔"
+          },
+          "durationEstimate": {
+            "en": "2 – 4 weeks",
+            "ur": "2 تا 4 ہفتے"
+          }
+        },
+        {
+          "key": "german_a1",
+          "stepNumber": 2,
+          "title": {
+            "en": "Pass German A1 (If Required)",
+            "ur": "جرمن A1 پاس کریں (اگر لازمی ہو)"
+          },
+          "summary": {
+            "en": "Take Goethe Start Deutsch 1, ÖSD A1, or Telc A1. Skip if joining a Blue Card holder.",
+            "ur": "اگر استثنا نہ ہو تو گوئتھے، ٹیلک یا او ایس ڈی A1 پاس کریں۔"
+          },
+          "durationEstimate": {
+            "en": "6 – 12 weeks",
+            "ur": "6 تا 12 ہفتے"
+          }
+        },
+        {
+          "key": "sponsor_packet",
+          "stepNumber": 3,
+          "title": {
+            "en": "Collect Sponsor's Packet from Germany",
+            "ur": "جرمنی سے اسپانسر کے کاغذات منگوائیں"
+          },
+          "summary": {
+            "en": "Rental contract, 3 latest payslips, passport copy, residence card (eAT), and Meldebescheinigung.",
+            "ur": "کرایہ نامہ، 3 ماہ کی تنخواہ کی پرچیاں، پاسپورٹ اور ایڈریس رجسٹریشن۔"
+          },
+          "durationEstimate": {
+            "en": "1 – 2 weeks",
+            "ur": "1 تا 2 ہفتے"
+          }
+        },
+        {
+          "key": "embassy_verification",
+          "stepNumber": 4,
+          "title": {
+            "en": "Embassy Submission & Document Verification",
+            "ur": "سفارتخانہ درخواست اور دستاویزات کی تصدیق"
+          },
+          "summary": {
+            "en": "Attend interview; allow extra time if local embassy document verification is triggered.",
+            "ur": "انٹرویو میں شرکت کریں اور دستاویزی تصدیق کا وقت مدنظر رکھیں۔"
+          },
+          "durationEstimate": {
+            "en": "8 – 16+ weeks",
+            "ur": "8 تا 16+ ہفتے"
+          }
+        }
+      ],
+      "checklist": [
+        {
+          "key": "marriage_certificate",
+          "title": {
+            "en": "Marriage Certificate & Nikahnama",
+            "ur": "نکاح نامہ اور میرج رجسٹریشن سرٹیفکیٹ"
+          },
+          "description": {
+            "en": "NADRA MRC + original Nikahnama with German translation and MOFA attestation.",
+            "ur": "نادرا ایم آر سی، اصل نکاح نامہ، جرمن ترجمہ اور موفا تصدیق۔"
+          },
+          "tip": {
+            "en": "Check spelling of all names matches passports identically.",
+            "ur": "ناموں کے ہجے پاسپورٹ کے عین مطابق ہوں۔"
+          },
+          "required": true
+        },
+        {
+          "key": "sponsor_docs",
+          "title": {
+            "en": "Sponsor Passport, eAT & Meldebescheinigung",
+            "ur": "اسپانسر کا پاسپورٹ اور ریزیڈنس پرمٹ"
+          },
+          "description": {
+            "en": "Color copies of both sides of residence card and address registration.",
+            "ur": "رہائشی کارڈ کے دونوں اطراف کی رنگین کاپیاں۔"
+          },
+          "tip": {
+            "en": "Include a short signed invitation letter from your spouse.",
+            "ur": "شریک حیات کا دستخط شدہ دعوت نامہ شامل کریں۔"
+          },
+          "required": true
+        },
+        {
+          "key": "sponsor_income",
+          "title": {
+            "en": "Rental Contract & 3 Months Payslips",
+            "ur": "کرایہ نامہ اور 3 ماہ کی سیلری سلپس"
+          },
+          "description": {
+            "en": "Proof of living space and financial ability to support family.",
+            "ur": "رہائشی رقبہ اور مالی کفالت کا ثبوت۔"
+          },
+          "tip": {
+            "en": "Keep apartment square meters clearly visible on the lease.",
+            "ur": "کرایہ نامے میں فلیٹ کا رقبہ واضح ہونا چاہیے۔"
+          },
+          "required": true
+        },
+        {
+          "key": "a1_certificate",
+          "title": {
+            "en": "German A1 Certificate (or Exemption)",
+            "ur": "جرمن A1 سرٹیفکیٹ (یا استثنا)"
+          },
+          "description": {
+            "en": "Goethe / ÖSD / Telc A1 not older than 1 year (typically).",
+            "ur": "عموماً 1 سال سے کم پرانا سرٹیفکیٹ۔"
+          },
+          "tip": {
+            "en": "Exempt if spouse holds Blue Card, §18d researcher, or certain skilled visas.",
+            "ur": "بلیو کارڈ ہولڈر کے شریک حیات کو استثنا ہے۔"
+          },
+          "required": true
+        }
+      ],
+      "faqs": [
+        {
+          "question": {
+            "en": "Can my spouse work immediately after arriving?",
+            "ur": "کیا میرا شریک حیات آمد کے فوراً بعد کام کر سکتا ہے؟"
+          },
+          "answer": {
+            "en": "Yes! Family reunion residence permits for spouses automatically include unrestricted employment authorization in Germany.",
+            "ur": "جی ہاں! فیملی ری یونین پر آنے والے شریک حیات کو بغیر کسی پابندی کے کام کرنے کی اجازت ہوتی ہے۔"
+          }
+        }
+      ],
+      "contractGuide": null
+    }
+  ],
+  "freeOfficialResources": [
+    {
+      "tag": "consular",
+      "title": "Consular Services Portal",
+      "description": {
+        "en": "Official German visa application portal (Auswärtiges Amt)",
+        "ur": "جرمن وزارت خارجہ کا سرکاری آن لائن ویزا پورٹل"
+      },
+      "url": "https://digital.diplo.de"
+    },
+    {
+      "tag": "daad",
+      "title": "DAAD Programme Database",
+      "description": {
+        "en": "Search tuition-free Bachelor & Master programs and scholarships",
+        "ur": "مفت یونیورسٹی پروگرامز اور اسکالرشپس تلاش کریں"
+      },
+      "url": "https://www2.daad.de/deutschland/studienangebote/international-programmes/en/"
+    },
+    {
+      "tag": "anabin",
+      "title": "Anabin Database",
+      "description": {
+        "en": "Verify if your university and degree are recognized in Germany",
+        "ur": "اپنی یونیورسٹی اور ڈگری کی جرمن مساوات چیک کریں"
+      },
+      "url": "https://anabin.kmk.org/anabin.html"
+    },
+    {
+      "tag": "make_it_in_germany",
+      "title": "Make it in Germany",
+      "description": {
+        "en": "Official federal guide for visas, work & Ausbildung",
+        "ur": "ویزا، ملازمت اور آؤسبلڈنگ کی سرکاری حکومتی گائیڈ"
+      },
+      "url": "https://www.make-it-in-germany.com/en/"
+    },
+    {
+      "tag": "uni_assist",
+      "title": "uni-assist Portal",
+      "description": {
+        "en": "Centralized university application evaluation service",
+        "ur": "جرمن یونیورسٹیوں میں مشترکہ داخلہ درخواست پورٹل"
+      },
+      "url": "https://www.uni-assist.de/en/"
+    },
+    {
+      "tag": "ausbildung",
+      "title": "Ausbildung.de",
+      "description": {
+        "en": "Free vocational training & employer contract listings",
+        "ur": "مفت آؤسبلڈنگ اور جرمن آجر معاہدوں کی فہرست"
+      },
+      "url": "https://www.ausbildung.de"
+    }
+  ],
+  "first14DaysInGermany": {
+    "title": {
+      "en": "First 14 Days in Germany",
+      "ur": "جرمنی پہنچنے کے بعد پہلے 14 دن"
+    },
+    "steps": [
+      {
+        "timeframe": {
+          "en": "Within 14 days",
+          "ur": "14 دن کے اندر"
+        },
+        "title": {
+          "en": "1. Anmeldung (Address Registration)",
+          "ur": "1. ایڈریس رجسٹریشن (Anmeldung)"
+        },
+        "detail": {
+          "en": "Bring your passport + landlord's Wohnungsgeberbestätigung to the local Bürgeramt to register your address.",
+          "ur": "اپنا پاسپورٹ اور مالک مکان کا Wohnungsgeberbestätigung فارم لے کر Bürgeramt میں پتہ رجسٹر کروائیں۔"
+        }
+      },
+      {
+        "timeframe": {
+          "en": "Week 1",
+          "ur": "پہلا ہفتہ"
+        },
+        "title": {
+          "en": "2. Open Bank Account & Activate Payout",
+          "ur": "2. بینک اکاؤنٹ کھولیں اور بلاکڈ اکاؤنٹ چلائیں"
+        },
+        "detail": {
+          "en": "Open a German IBAN account (e.g., Sparkasse, Commerzbank, N26) and link it to your blocked account provider for monthly payouts.",
+          "ur": "جرمن بینک اکاؤنٹ کھول کر اپنی بلاکڈ اکاؤنٹ کمپنی سے لنک کریں تاکہ ماہانہ رقم آنا شروع ہو۔"
+        }
+      },
+      {
+        "timeframe": {
+          "en": "Week 1",
+          "ur": "پہلا ہفتہ"
+        },
+        "title": {
+          "en": "3. Activate Health Insurance",
+          "ur": "3. ہیلتھ انشورنس فعال کریں"
+        },
+        "detail": {
+          "en": "Notify TK, Barmer, AOK, or your provider that you have arrived so they send your insurance number and chip card.",
+          "ur": "اپنی انشورنس کمپنی (TK / Barmer / AOK) کو آمد کی اطلاع دیں تاکہ آپ کو انشورنس کارڈ اور نمبر مل جائے۔"
+        }
+      },
+      {
+        "timeframe": {
+          "en": "Day 1 – 3",
+          "ur": "پہلے 3 دن"
+        },
+        "title": {
+          "en": "4. Get a German SIM Card",
+          "ur": "4. جرمن سم کارڈ حاصل کریں"
+        },
+        "detail": {
+          "en": "Pick up a prepaid or eSIM plan (Aldi Talk, Fraenk, Telekom, Vodafone, O2). Passport verification (PostIdent/VideoIdent) is required.",
+          "ur": "پاسپورٹ کی تصدیق کے ساتھ جرمن پری پیڈ سم یا eSIM حاصل کریں۔"
+        }
+      },
+      {
+        "timeframe": {
+          "en": "Week 2 – 4",
+          "ur": "2 تا 4 ہفتے"
+        },
+        "title": {
+          "en": "5. Receive Tax ID (Steuer-ID) & Put Name on Mailbox",
+          "ur": "5. ٹیکس آئی ڈی (Steuer-ID) اور میل باکس پر نام"
+        },
+        "detail": {
+          "en": "Your Steuer-ID arrives automatically by post after Anmeldung — make sure your surname is clearly visible on your mailbox.",
+          "ur": "Anmeldung کے بعد Steuer-ID خود ڈاک سے آتی ہے، اس لیے لیٹر باکس پر اپنا نام واضح ضرور لکھوائیں۔"
+        }
+      },
+      {
+        "timeframe": {
+          "en": "Week 1 – 2",
+          "ur": "1 تا 2 ہفتے"
+        },
+        "title": {
+          "en": "6. Finalize Enrollment / Employer Onboarding",
+          "ur": "6. یونیورسٹی اندراج یا کمپنی جوائننگ"
+        },
+        "detail": {
+          "en": "Submit your German IBAN, health insurance confirmation, and Anmeldung to your university or employer.",
+          "ur": "یونیورسٹی یا کمپنی کو اپنا IBAN، ہیلتھ انشورنس اور Anmeldung کی کاپی جمع کروائیں۔"
+        }
+      },
+      {
+        "timeframe": {
+          "en": "Week 1 – 2",
+          "ur": "1 تا 2 ہفتے"
+        },
+        "title": {
+          "en": "7. Public Transport Ticket",
+          "ur": "7. پبلک ٹرانسپورٹ پاس"
+        },
+        "detail": {
+          "en": "Check if your university includes a Semesterticket; otherwise consider the nationwide Deutschlandticket subscription.",
+          "ur": "چیک کریں کہ آیا یونیورسٹی کارڈ میں فری ٹریول پاس شامل ہے، ورنہ Deutschlandticket حاصل کریں۔"
+        }
+      },
+      {
+        "timeframe": {
+          "en": "6–8 wks before expiry",
+          "ur": "ویزا ختم ہونے سے 6–8 ہفتے پہلے"
+        },
+        "title": {
+          "en": "8. Apply for Residence Permit (Aufenthaltstitel)",
+          "ur": "8. ریزیڈنس پرمٹ (Aufenthaltstitel) کی درخواست"
+        },
+        "detail": {
+          "en": "Book an appointment at the Ausländerbehörde to convert your entry visa into a multi-year electronic residence card.",
+          "ur": "Ausländerbehörde سے اپوائنٹمنٹ لے کر اپنے ویزے کو رہائشی کارڈ میں تبدیل کروائیں۔"
+        }
+      }
+    ],
+    "emergencyNumbers": [
+      {
+        "number": "112",
+        "label": {
+          "en": "Ambulance / Fire",
+          "ur": "ایمبولینس / فائر"
+        }
+      },
+      {
+        "number": "110",
+        "label": {
+          "en": "Police",
+          "ur": "پولیس"
+        }
+      },
+      {
+        "number": "116 117",
+        "label": {
+          "en": "On-Call Doctor",
+          "ur": "آن کال ڈاکٹر"
+        }
+      }
+    ]
+  },
+  "assets": [
+    "app/src/main/res/drawable-nodpi/img_auth_banner.jpg",
+    "app/src/main/res/drawable-nodpi/img_berlin_hero.jpg",
+    "app/src/main/res/drawable-nodpi/img_student_pathway.jpg",
+    "app/src/main/res/drawable-nodpi/ic_launcher_art.jpg"
+  ]
+}

@@ -22,6 +22,7 @@ import com.example.model.VisaTask
 import com.google.firebase.Timestamp
 import com.google.firebase.firestore.FirebaseFirestoreException
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharedFlow
@@ -141,7 +142,7 @@ class GermanyGuideViewModel(
     val localVisaOverride: StateFlow<String?> = _localVisaOverride.asStateFlow()
 
     init {
-        viewModelScope.launch {
+        viewModelScope.launch(Dispatchers.IO) {
             repository.ensureProfileExists(
                 displayName = initialDisplayName,
                 email = initialUserEmail
