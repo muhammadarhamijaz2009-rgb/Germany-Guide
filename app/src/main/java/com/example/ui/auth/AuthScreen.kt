@@ -1,9 +1,15 @@
 package com.example.ui.auth
 
 import android.app.Activity
+import android.content.ClipData
+import android.content.ClipboardManager
 import android.content.Context
 import android.content.ContextWrapper
+import android.content.pm.PackageManager
+import android.os.Build
 import android.util.Log
+import android.widget.Toast
+import java.security.MessageDigest
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -22,11 +28,13 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Calculate
 import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.CloudDone
+import androidx.compose.material.icons.rounded.ContentCopy
 import androidx.compose.material.icons.rounded.Translate
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -35,6 +43,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -62,6 +71,7 @@ import androidx.credentials.CredentialManager
 import androidx.credentials.CustomCredential
 import androidx.credentials.GetCredentialRequest
 import androidx.credentials.exceptions.GetCredentialCancellationException
+import androidx.credentials.exceptions.GetCredentialException
 import androidx.credentials.exceptions.GetCredentialUnsupportedException
 import androidx.credentials.exceptions.NoCredentialException
 import com.example.R
@@ -74,7 +84,9 @@ import com.google.android.libraries.identity.googleid.GetGoogleIdOption
 import com.google.android.libraries.identity.googleid.GetSignInWithGoogleOption
 import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential
 import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential.Companion.TYPE_GOOGLE_ID_TOKEN_CREDENTIAL
+import com.google.android.libraries.identity.googleid.GoogleIdTokenParsingException
 import com.google.firebase.Firebase
+import com.google.firebase.auth.FirebaseAuthException
 import com.google.firebase.auth.GoogleAuthProvider
 import com.google.firebase.auth.auth
 import kotlinx.coroutines.CancellationException
@@ -90,6 +102,93 @@ private tailrec fun Context?.findActivity(): Activity? = when (this) {
     is Activity -> this
     is ContextWrapper -> baseContext.findActivity()
     else -> null
+}
+
+/**
+ * Returns the colon-separated SHA-1 fingerprint of the currently installed APK signing certificate.
+ * Helpful when diagnosing Google Sign-In OAuth mismatches in locally built APKs.
+ */
+@Suppress("DEPRECATION")
+fun getAppSigningSha1(context: Context): String? = try {
+    val pkgInfo = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+        context.packageManager.getPackageInfo(
+            context.packageName,
+            PackageManager.GET_SIGNING_CERTIFICATES
+        )
+    } else {
+        context.packageManager.getPackageInfo(
+            context.packageName,
+            PackageManager.GET_SIGNATURES
+        )
+    }
+    val certBytes = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+        pkgInfo.signingInfo?.apkContentsSigners?.firstOrNull()?.toByteArray()
+    } else {
+        pkgInfo.signatures?.firstOrNull()?.toByteArray()
+    } ?: return null
+    val digest = MessageDigest.getInstance("SHA-1").digest(certBytes)
+    digest.joinToString(":") { "%02X".format(it) }
+} catch (e: Exception) {
+    Log.w("Auth", "Could not read signing SHA-1: ${e.message}")
+    null
+}
+
+private fun formatConfigError(context: Context, isUrdu: Boolean, rawDetail: String): String {
+    val sha1 = getAppSigningSha1(context)
+    return if (isUrdu) {
+        buildString {
+            appendLine("گوگل سائن ان مکمل نہیں ہو سکا (ممکنہ SHA-1 / Firebase کنفیگریشن فرق)۔")
+            if (!sha1.isNullOrBlank()) {
+                appendLine("اس APK کا SHA-1:")
+                appendLine(sha1)
+                appendLine("اسے Firebase Console ← Project Settings ← com.aistudio.germanyvisa.krmvqz میں Add fingerprint کریں اور نیا google-services.json استعمال کریں۔")
+            }
+            if (rawDetail.isNotBlank()) {
+                append("تفصیل: $rawDetail")
+            }
+        }
+    } else {
+        buildString {
+            appendLine("Google Sign-In failed (likely SHA-1 / Firebase OAuth mismatch for this APK).")
+            if (!sha1.isNullOrBlank()) {
+                appendLine("Installed APK SHA-1:")
+                appendLine(sha1)
+                appendLine("Add this fingerprint in Firebase Console → Project Settings → com.aistudio.germanyvisa.krmvqz, then re-download google-services.json.")
+            }
+            if (rawDetail.isNotBlank()) {
+                append("Details: $rawDetail")
+            }
+        }
+    }
+}
+
+private fun isUserDismissal(message: String?): Boolean {
+    if (message.isNullOrBlank()) return false
+    val lower = message.lowercase()
+    return lower.contains("activity is cancelled by the user") ||
+        lower.contains("canceled by user") ||
+        lower.contains("cancelled by user") ||
+        lower.contains("user canceled") ||
+        lower.contains("user cancelled") ||
+        lower.contains("user dismissed")
+}
+
+private fun looksLikeOAuthConfigError(message: String?): Boolean {
+    if (message.isNullOrBlank()) return false
+    val lower = message.lowercase()
+    return lower.contains("28444") ||
+        lower.contains("developer console") ||
+        lower.contains("developer_error") ||
+        lower.contains("whitelist") ||
+        lower.contains("not set up") ||
+        lower.contains("reauth") ||
+        lower.contains("cannot find a matching") ||
+        lower.contains("signature") ||
+        lower.contains("12500") ||
+        lower.contains("12501") ||
+        lower.contains("[16]") ||
+        lower.contains("[10]") ||
+        lower.contains("invalid")
 }
 
 fun attemptAutoSignIn(
@@ -175,8 +274,17 @@ fun onGoogleSignInClicked(
             val cred = credentialManager.getCredential(activity, request).credential
             if (cred is CustomCredential && cred.type == TYPE_GOOGLE_ID_TOKEN_CREDENTIAL) {
                 val token = GoogleIdTokenCredential.createFrom(cred.data).idToken
-                Firebase.auth.signInWithCredential(GoogleAuthProvider.getCredential(token, null)).await()
-                onAuthSuccess()
+                val authResult = Firebase.auth
+                    .signInWithCredential(GoogleAuthProvider.getCredential(token, null))
+                    .await()
+                if (authResult.user != null || Firebase.auth.currentUser != null) {
+                    onAuthSuccess()
+                } else {
+                    onAuthError(
+                        if (isUrdu) "لاگ ان کی تصدیق مکمل نہیں ہو سکی۔ دوبارہ کوشش کریں۔"
+                        else "Google Sign-In completed without an active user session. Please try again."
+                    )
+                }
             } else {
                 onAuthError(
                     if (isUrdu) "غیر متوقع لاگ ان جواب موصول ہوا۔ دوبارہ کوشش کریں۔"
@@ -184,27 +292,47 @@ fun onGoogleSignInClicked(
                 )
             }
         } catch (e: GetCredentialCancellationException) {
-            Log.w("Auth", "Google Sign-In flow cancelled or dismissed: ${e.message}", e)
-            onAuthCancelled()
+            val msg = e.message.orEmpty()
+            Log.w("Auth", "Google Sign-In cancelled/error: type=${e.type} msg=$msg", e)
+            if (looksLikeOAuthConfigError(msg) || (!isUserDismissal(msg) && msg.isNotBlank())) {
+                onAuthError(formatConfigError(context, isUrdu, msg))
+            } else {
+                onAuthCancelled()
+            }
         } catch (e: NoCredentialException) {
-            Log.w("Auth", "No Google account found on device: ${e.message}", e)
-            onAuthError(
-                if (isUrdu) "اس ڈیوائس پر کوئی گوگل اکاؤنٹ لاگ ان نہیں ہے۔ پہلے اپنا موجودہ Gmail فون/ایمیولیٹر میں سائن ان کریں۔"
-                else "No Google account found on this device. Please sign in to your existing Gmail in Settings or on the Google prompt."
-            )
+            val msg = e.message.orEmpty()
+            Log.w("Auth", "No Google credential returned: $msg", e)
+            if (looksLikeOAuthConfigError(msg)) {
+                onAuthError(formatConfigError(context, isUrdu, msg))
+            } else {
+                onAuthError(
+                    if (isUrdu) "اس ڈیوائس پر کوئی گوگل اکاؤنٹ لاگ ان نہیں ملا یا اس APK کا SHA-1 رجسٹر نہیں ہے۔"
+                    else "No Google account credential available. Sign in to Gmail on your phone, or verify this APK's SHA-1 is registered in Firebase."
+                )
+            }
         } catch (e: GetCredentialUnsupportedException) {
             Log.e("Auth", "Credential Manager unsupported: ${e.message}", e)
             onAuthError(
                 if (isUrdu) "اس ڈیوائس پر Google Play Services دستیاب یا اپ ڈیٹ نہیں ہے۔"
                 else "Google Play Services is required for Google Sign-In on this device."
             )
+        } catch (e: GoogleIdTokenParsingException) {
+            Log.e("Auth", "Invalid Google ID token: ${e.message}", e)
+            onAuthError(formatConfigError(context, isUrdu, e.message ?: "GoogleIdTokenParsingException"))
+        } catch (e: GetCredentialException) {
+            val msg = "${e.type}: ${e.message.orEmpty()}"
+            Log.e("Auth", "Credential Manager exception: $msg", e)
+            onAuthError(formatConfigError(context, isUrdu, msg))
+        } catch (e: FirebaseAuthException) {
+            val msg = "${e.errorCode}: ${e.message.orEmpty()}"
+            Log.e("Auth", "FirebaseAuthException: $msg", e)
+            onAuthError(formatConfigError(context, isUrdu, msg))
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
             Log.e("Auth", "Google Sign-In failed", e)
-            onAuthError(
-                e.localizedMessage ?: if (isUrdu) "سائن ان ناکام ہو گیا۔ دوبارہ کوشش کریں۔" else "Sign in failed. Please try again."
-            )
+            val msg = e.localizedMessage ?: e.javaClass.simpleName
+            onAuthError(formatConfigError(context, isUrdu, msg))
         }
     }
 }
@@ -425,19 +553,59 @@ fun AuthScreen(
                     )
 
                     if (errorMessage != null) {
+                        val currentError = errorMessage.orEmpty()
+                        val appSha1 = remember(currentError) {
+                            if (currentError.contains("SHA-1")) getAppSigningSha1(context) else null
+                        }
                         Spacer(Modifier.height(14.dp))
                         Surface(
                             color = MaterialTheme.colorScheme.tertiaryContainer,
                             shape = RoundedCornerShape(12.dp),
-                            modifier = Modifier.fillMaxWidth()
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .testTag("auth_error_banner")
                         ) {
-                            Text(
-                                text = errorMessage.orEmpty(),
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.tertiary,
+                            Column(
                                 modifier = Modifier.padding(12.dp),
-                                textAlign = TextAlign.Center
-                            )
+                                horizontalAlignment = Alignment.CenterHorizontally
+                            ) {
+                                SelectionContainer {
+                                    Text(
+                                        text = currentError,
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = MaterialTheme.colorScheme.tertiary,
+                                        textAlign = TextAlign.Center
+                                    )
+                                }
+                                if (!appSha1.isNullOrBlank()) {
+                                    Spacer(Modifier.height(6.dp))
+                                    TextButton(
+                                        onClick = {
+                                            val cm = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
+                                            cm.setPrimaryClip(ClipData.newPlainText("App SHA-1", appSha1))
+                                            Toast.makeText(
+                                                context,
+                                                if (isUrdu) "SHA-1 کاپی ہو گیا" else "SHA-1 copied",
+                                                Toast.LENGTH_SHORT
+                                            ).show()
+                                        },
+                                        modifier = Modifier.testTag("copy_sha1_button")
+                                    ) {
+                                        Icon(
+                                            imageVector = Icons.Rounded.ContentCopy,
+                                            contentDescription = if (isUrdu) "SHA-1 کاپی کریں" else "Copy SHA-1",
+                                            tint = MaterialTheme.colorScheme.tertiary,
+                                            modifier = Modifier.size(16.dp)
+                                        )
+                                        Spacer(Modifier.width(6.dp))
+                                        Text(
+                                            text = if (isUrdu) "SHA-1 کاپی کریں" else "Copy SHA-1",
+                                            style = MaterialTheme.typography.labelMedium,
+                                            color = MaterialTheme.colorScheme.tertiary
+                                        )
+                                    }
+                                }
+                            }
                         }
                     }
 
